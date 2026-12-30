@@ -1,0 +1,1884 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#FFFDF0;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>فلش‌کارت سه‌بخشه انگلیسی</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap">
+  <style>
+    :root {
+      --paper: #FFFDF0;
+      --ink: #45434F;
+      --pink-bg: #FFF6FA;
+      --pink-soft: #FFF6FA;
+      --pink-border: #FFA3CE;
+      --pink-focus: #FFA3CE;
+      --blue-bg: #F1FAFF;
+      --blue-border: #5CCBFF;
+      --orange-bg: #FFAE7A;
+      --orange-border: #FFAE7A;
+      --yellow-bg: #FFF490;
+      --yellow-border: #FFAE7A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+    .stripe {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--pink-border);
+      margin-bottom: 14px;
+    }
+    .stripe i { flex: 1; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      border: 2px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font: 700 15px/1.2 Vazirmatn, Tahoma, sans-serif;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      text-align: center;
+    }
+    .tab[data-tab="pron"] { background: var(--blue-bg); border-color: var(--blue-border); }
+    .tab[data-tab="meaning"] { background: var(--orange-bg); border-color: var(--orange-border); }
+    .tab[data-tab="spelling"] { background: var(--yellow-bg); border-color: var(--yellow-border); }
+    .tab.active {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 #FF6FBA;
+      outline: 2.5px solid var(--pink-focus);
+    }
+    .panel, form.add-form, .toolbar {
+      background: var(--pink-bg);
+      border: 2px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, select, textarea, button {
+      font: inherit;
+      color: var(--ink);
+      border: 2px solid var(--pink-border);
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    input[type="text"], input:not([type]) {
+      flex: 1 1 190px;
+      direction: ltr;
+      text-align: left;
+    }
+    input.search {
+      direction: rtl;
+      text-align: right;
+      flex: 1 1 200px;
+    }
+    button {
+      cursor: pointer;
+      background: var(--pink-soft);
+      font-weight: 700;
+    }
+    button:hover { filter: brightness(.98); }
+    :focus-visible {
+      outline: 3px solid var(--pink-focus);
+      outline-offset: 2px;
+    }
+    #msg {
+      min-height: 1.5em;
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    }
+    .card {
+      border: 3px solid var(--m);
+      background: var(--c3);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      background: var(--paper);
+      border: 2px solid var(--c1);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .head { direction: ltr; text-align: left; }
+    .word {
+      font: 800 28px/1.2 Nunito, sans-serif;
+      background: linear-gradient(transparent 62%, var(--c1) 62%);
+      display: inline;
+      overflow-wrap: anywhere;
+    }
+    .ipa { margin-top: 6px; font-size: 16px; direction: ltr; font-weight: 600; }
+    .fa-pron {
+      background: var(--paper);
+      border: 2px dashed var(--m);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 2.2;
+      letter-spacing: 0.04em;
+      word-spacing: 0.25em;
+    }
+    .fa-pron .haraka {
+      font-size: 22px;
+      font-weight: 800;
+      color: #be185d;
+      padding: 0 1px;
+      display: inline-block;
+    }
+    .fa-pron .stress-box {
+      background: var(--c2);
+      border: 1.5px solid var(--m);
+      border-radius: 8px;
+      padding: 1px 6px;
+      margin: 0 2px;
+      display: inline-block;
+    }
+    .sense {
+      background: var(--paper);
+      border: 2px solid var(--c1);
+      border-radius: 12px;
+      padding: 8px 10px;
+      line-height: 1.7;
+    }
+    .pos {
+      display: inline-block;
+      direction: ltr;
+      font: 800 12px Nunito, sans-serif;
+      background: var(--c2);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 4px;
+    }
+    .en-def {
+      font-size: 12px;
+      opacity: .78;
+      direction: ltr;
+      text-align: left;
+      margin-top: 4px;
+    }
+    .say { background: var(--m); border-color: var(--m); }
+    .cover { background: var(--c2); border: 2px dashed var(--m); width: 100%; }
+    .note-box {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+      background: var(--paper);
+      border-color: var(--c1);
+      font-size: 13px;
+    }
+    .edit-box {
+      background: var(--paper);
+      border: 2px solid var(--c1);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .edit-box label { font-size: 12px; font-weight: 700; }
+    .edit-box input, .edit-box textarea {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 13px;
+      border-color: var(--c1);
+    }
+    .edit-box input.ltr { direction: ltr; text-align: left; }
+    .edit-box input.rtl, .edit-box textarea.rtl { direction: rtl; text-align: right; }
+    .spell-input {
+      width: 100%;
+      direction: ltr;
+      text-align: left;
+      background: var(--paper);
+      border-color: var(--m);
+    }
+    .diff {
+      direction: ltr;
+      text-align: left;
+      font: 700 16px/1.5 Nunito, sans-serif;
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 6px 10px;
+      border: 1.5px solid var(--pink-border);
+    }
+    .ok { color: #15803d; }
+    .bad { color: #b91c1c; text-decoration: underline; }
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+    .row button {
+      background: var(--c2);
+      border-color: var(--c1);
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    .flip-box {
+      background: var(--paper);
+      border: 2px solid var(--c1);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .practice { display: flex; flex-direction: column; gap: 8px; }
+    .pbtns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pbtns button { height: 52px; padding: 4px 6px; font-size: 13px; line-height: 1.5; color: #000; }
+    .pbtns .c-green { background: #5FE3AE; border-color: #5FE3AE; }
+    .pbtns .c-blue { background: #5CCBFF; border-color: #5CCBFF; }
+    .pbtns .c-orange { background: #FFAE7A; border-color: #FFAE7A; }
+    .pbtns .c-yellow { background: #FFF490; border-color: #FFF490; }
+    .pbtns .on { outline: 3px solid #000; }
+    .pbtns button:disabled { opacity: .5; }
+    .pstatus { font-weight: 700; font-size: 13px; line-height: 1.8; }
+    .prow { display: flex; gap: 6px; align-items: center; justify-content: space-between; background: var(--paper); border: 2px solid var(--c1); border-radius: 12px; padding: 6px 8px; font-size: 12.5px; }
+    .prow span { flex: 1; min-width: 0; }
+    .practice details { max-height: 260px; overflow: auto; }
+    .practice summary { cursor: pointer; font-weight: 700; font-size: 13px; }
+    .practice details > .prow { margin-top: 6px; }
+    .syls { display: flex; flex-wrap: wrap; gap: 8px; direction: rtl; margin-top: 6px; }
+    .syl { min-width: 64px; text-align: center; background: var(--paper); border: 2px solid var(--c1); border-radius: 12px; padding: 4px 12px 6px; }
+    .syl b { display: block; font: 700 32px/2 Vazirmatn, Tahoma, sans-serif; letter-spacing: 0; word-spacing: 0; white-space: nowrap; }
+    .syl small { display: block; font-size: 11px; font-weight: 700; }
+    .syl.stress { background: var(--c2); border: 3px solid var(--m); }
+    .fa-note { font-size: 12px; font-weight: 600; line-height: 1.9; margin-top: 6px; letter-spacing: 0; }
+    .tabs .tab { padding: 10px 4px; font-size: 13px; }
+    .tab[data-tab="adjadv"] { background: #F8F3FF; border-color: #B98CFF; }
+    .subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .subtabs button { background: #FFF2F8; border-color: #FF6FBA; }
+    .subtabs button[data-sub="adv"] { background: #F8F3FF; border-color: #B98CFF; }
+    .subtabs button.active { outline: 3px solid #B98CFF; }
+    .front { font-size: 22px; font-weight: 700; text-align: center; line-height: 2; }
+    /* نظم و اندازه یکسان */
+    .grid { align-items: stretch; }
+    .card { min-width: 0; gap: 8px; padding: 12px; }
+    .card button { height: 36px; min-height: 36px; padding: 0 4px; font-size: 12px; line-height: 1.2; border-radius: 10px; color: #000; }
+    .card-top button { width: 96px; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pair button { width: 100%; }
+    .card .pair button.say { background: var(--m); border: 2px solid var(--m); }
+    .card button.shadow { background: #FFF490; border-color: #FFF490; }
+    .card button.shadow.on { outline: 3px solid #000; }
+    .card button.wide, .card > button.cover:not(.meanings) { width: 100%; flex: none; }
+    .card .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .card .head { height: 62px; overflow: hidden; }
+    .card .word { font-size: 24px; }
+    .card .ipa { font-size: 14px; }
+    .fa-pron { height: 136px; flex: none; overflow: auto; padding: 8px; font-size: 12px; line-height: 1.8; letter-spacing: 0; word-spacing: 0; }
+    .syls { gap: 6px; margin-top: 4px; }
+    .syl { min-width: 46px; padding: 0 8px 2px; }
+    .syl b { font-size: 22px; line-height: 1.9; }
+    .syl small { font-size: 10px; }
+    .fa-note { font-size: 11px; margin-top: 4px; }
+    .meanings { height: 230px; flex: none; overflow-y: auto; background: var(--paper); border: 2px solid var(--c1); border-radius: 12px; padding: 8px 10px; line-height: 1.8; }
+    .card button.meanings { height: 230px; width: 100%; background: var(--c2); border: 2px dashed var(--m); }
+    .m-item + .m-item { border-top: 2px solid var(--c1); margin-top: 8px; padding-top: 8px; }
+    .practice { gap: 6px; }
+    .log { height: 58px; overflow-y: auto; }
+    .log .prow button { width: 36px; height: 30px; min-height: 30px; }
+    .face { height: 376px; flex: none; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .face .flip-box { flex: 1; min-height: 0; flex-shrink: 0; }
+    .face .flip-box:has(.head) { flex: none; min-height: 0; padding: 6px 10px; }
+    .face .practice { flex: none; }
+    .face .meanings { height: 232px; }
+    .note-box { height: 56px; min-height: 56px; resize: none; flex: none; }
+    /* پشت کارت ×2: هر دو کلمه کامل دیده شوند */
+    .face.double { overflow-y: auto; }
+    .face.double > * { flex-shrink: 0; }
+    .face.double .flip-box { flex: none; }
+    .face.double .log:empty { display: none; }
+    /* حالت تمرکز: فقط یک کارت */
+    body.focus h1, body.focus .stripe, body.focus .tabs, body.focus .subtabs, body.focus .drawer-btn, body.focus #drawer, body.focus #listBox, body.focus #msg { display: none !important; }
+    body.focus .wrap { max-width: 460px; padding-top: 12px; }
+    body.focus .grid { grid-template-columns: minmax(0, 1fr); }
+    body.focus .card-top button, body.focus .card > .row, body.focus .note-box { display: none !important; }
+    body.focus .card-top { justify-content: center; }
+    .focus-top { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .focus-top button { width: 36px; height: 36px; padding: 0; }
+    .focus-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .focus-nav button { height: 48px; }
+    .focus-nav button:disabled { opacity: .4; }
+    .drawer-btn { display: block; width: 100%; margin-bottom: 12px; }
+    .panel-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    #bulkInput { flex: 1 1 100%; text-align: left; resize: vertical; }
+    #bulkRun { flex: 1 1 100%; }
+    #exportRun { flex: 1 1 160px; }
+    body, input, select, textarea, button, .tab { font-family: "Baloo Bhaijaan 2", Tahoma, sans-serif; }
+    body { font-size: 17px; font-weight: 700; }
+    #drawerBtn, #drawer { background:#FFAE7A; border:2px solid #FFAE7A; }
+    #drawer { border-radius:18px; padding:10px; margin-bottom:12px; }
+    #drawer .add-form, #drawer .toolbar, #drawer .panel { background:#FFAE7A; border-color:#FFAE7A; }
+    #drawer input, #drawer select, #drawer textarea, #drawer button { border-color:#FFAE7A; }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); align-items:stretch; }
+    .card { min-height:340px; width:100%; max-width:420px; justify-self:center; }
+    .card-top { direction:rtl; }
+    .card .card-top button.star { width:34px; height:30px; min-height:30px; background:none; border:0; font-size:22px; color:#B9B4A8; }
+    .card button.star.on { color:#FFF266; -webkit-text-stroke:1px #D9A400; }
+    .card .head { height:auto; overflow:visible; text-align:center; }
+    .card .word { font-size:46px; font-weight:800; background:none; }
+    .card .ipa { font-size:21px; text-align:center; }
+    .card button { height:auto; min-height:46px; font-size:17px; font-weight:800; color:var(--ink); }
+    .face { height:auto; flex:1; justify-content:center; }
+    .face .flip-box { min-height:150px; align-items:center; text-align:center; }
+    .front { font-size:32px; font-weight:800; line-height:1.8; }
+    .card .meanings, .card button.meanings { height:auto; max-height:320px; font-size:26px; font-weight:800; line-height:1.8; }
+    .face .meanings { height:auto; }
+    .en-def { font-size:15px; }
+    .pos { font-size:14px; }
+    .fa-pron { height:auto; font-size:20px; }
+    .syl b { font-size:34px; font-weight:800; }
+    .spell-input { font-size:26px; text-align:center; }
+    .note-box { height:100px; font-size:19px; width:100%; }
+    .pstatus, .prow, .practice summary { font-size:15px; }
+    .log:empty { display:none; }
+    .main { flex:1; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+    .chips { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:8px; }
+    .card .chips button { background:var(--paper); border-color:var(--c1); font-size:15px; }
+    .card .chips button[aria-expanded="true"] { background:var(--c2); border-color:var(--m); }
+    .card [hidden] { display:none !important; }
+    #drawerBtn:focus, #drawerBtn:focus-visible, #drawer :focus-visible { outline:2px solid #FFAE7A; }
+    .grid { gap:10px; grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr)); }
+    .card { min-height:250px; max-width:310px; padding:10px; gap:6px; }
+    .card .word { font-size:36px; }
+    .card .ipa { font-size:17px; margin-top:0; }
+    .card button { min-height:38px; font-size:15px; }
+    .face .flip-box { min-height:90px; padding:8px; }
+    .front { font-size:25px; line-height:1.6; }
+    .card .meanings, .card button.meanings { font-size:21px; }
+    .syl b { font-size:28px; }
+    .spell-input { font-size:21px; }
+    .main { gap:6px; }
+    .grid { gap:8px; grid-template-columns:repeat(auto-fill,minmax(min(46%,165px),1fr)); }
+    .card { min-height:150px; max-width:none; padding:6px; gap:4px; border-width:2px; border-radius:14px; }
+    .card.open { grid-column:1 / -1; max-width:340px; }
+    .card .card-top button.star, .card .card-top button.star.on { color:#FFF266; -webkit-text-stroke:1px #D9A400; width:28px; height:24px; min-height:24px; font-size:19px; }
+    .badge { font-size:11px; padding:0 7px; }
+    .card .word { font-size:25px; cursor:pointer; }
+    .card .ipa { font-size:14px; }
+    .face { cursor:pointer; }
+    .face .flip-box { min-height:60px; padding:4px; border:0; background:none; }
+    .front { font-size:19px; }
+    .card .meanings, .card button.meanings { font-size:17px; max-height:200px; padding:4px 6px; }
+    .spell-input { font-size:16px; padding:4px; min-width:0; }
+    .card button.play { align-self:center; width:40px; min-height:34px; }
+    .card button.dots { min-height:22px; height:22px; border:0; background:none; font-size:22px; line-height:1; }
+    .extra { display:flex; flex-direction:column; gap:6px; }
+    .exam-bar { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:8px; margin-bottom:10px; }
+    .exam-bar button { background:#FFAE7A; border-color:#FFAE7A; font-size:15px; }
+    .exam-bar [hidden] { display:none; }
+    body.focus .exam-bar { display:none; }
+    .grid.exam { display:flex; flex-direction:column; gap:6px; }
+    .exam-title { font-size:20px; margin:10px 0 0; }
+    .exam-row { border:2px solid #FFAE7A; border-radius:12px; padding:6px 10px; }
+    .exam-row .exam-en { display:block; width:100%; text-align:left; border:0; background:none; padding:0; font:800 23px Nunito,sans-serif; }
+    .exam-fa { font-size:20px; font-weight:800; }
+    .exam-pron { font-size:15px; }
+    button:not(.star):not(.dots):not(.exam-en) { background:#FFF2F8 !important; border-color:#FF6FBA !important; border-style:solid !important; }
+    .wrap .card button.say, .wrap .card button.play, .wrap button.tab[data-tab="pron"] { background:#F1FAFF !important; border-color:#5CCBFF !important; border-style:solid !important; }
+    .wrap .card button.shadow, .wrap .card button.wide { background:#F2FFF9 !important; border-color:#5FE3AE !important; border-style:solid !important; }
+    .wrap .card button.cover:not(.meanings), .wrap button.tab[data-tab="adjadv"], .wrap #subtabs button[data-sub="adv"] { background:#F8F3FF !important; border-color:#B98CFF !important; border-style:solid !important; }
+    .wrap .card .chips button, .wrap #drawer button, .wrap button.tab[data-tab="spelling"] { background:#FFFDF0 !important; border-color:#FFF266 !important; border-style:solid !important; }
+    .wrap .card .row button, .wrap button.tab[data-tab="meaning"], .wrap #drawerBtn, .wrap .focus-nav.focus-nav button { background:#FFF6F0 !important; border-color:#FFAE7A !important; border-style:solid !important; }
+    .wrap #subtabs button[data-sub="adj"] { background:#FFF2F8 !important; border-color:#FF6FBA !important; border-style:solid !important; }
+    .wrap .tab.active, .wrap #subtabs button.active { outline:3px solid #B98CFF; box-shadow:none; }
+    .wrap .card button.shadow.on, .wrap button:focus-visible, #drawerBtn:focus { outline:2px solid #FFAE7A; }
+    body .wrap #drawer, body .wrap #drawerBtn, body .wrap #drawer .panel, body .wrap #drawer .add-form, body .wrap #drawer .toolbar,
+    body .wrap #drawer button, body .wrap #drawer input, body .wrap #drawer select, body .wrap #drawer textarea { background:#FFFCF3 !important; border-color:#FFAD32 !important; }
+    .theme-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:8px; }
+    .theme-bar button { font-size:14px; padding:8px 2px; }
+    body .wrap #drawer .theme-bar button[aria-pressed="true"] { border-width:4px; }
+    body .wrap button:not(.star):not(.dots):not(.exam-en):hover, body .wrap button:not(.star):not(.dots):not(.exam-en):focus,
+    body .wrap button.tab.active, body .wrap #subtabs button.active, body .wrap #drawer button[aria-pressed="true"],
+    body .wrap .card button[aria-expanded="true"], body .wrap .card button.shadow.on, body #drawerBtn[aria-expanded="true"]
+    { outline:none !important; box-shadow:none; border-width:5px !important; filter:saturate(1.7); }
+  </style>
+
+  <div class="wrap" dir="rtl" lang="fa">
+    <h1>فلش‌کارت چهاربخشه انگلیسی</h1>
+    <div class="stripe" id="stripe"></div>
+
+    <nav class="tabs" aria-label="بخش‌های فلش‌کارت">
+      <button type="button" class="tab active" data-tab="pron">🔊 تلفظ</button>
+      <button type="button" class="tab" data-tab="meaning">🔄 معنی فارسی</button>
+      <button type="button" class="tab" data-tab="spelling">✍️ املا</button>
+      <button type="button" class="tab" data-tab="adjadv">💜 صفت/قید</button>
+    </nav>
+    <div class="subtabs" id="subtabs" hidden>
+      <button type="button" data-sub="adj">🌸 صفت‌ها</button>
+      <button type="button" data-sub="adv">🔮 قیدها</button>
+    </div>
+
+    <button type="button" id="drawerBtn" class="drawer-btn" aria-expanded="false" aria-controls="drawer">☰ ابزارها ▾</button>
+    <div id="drawer" hidden>
+    <div class="theme-bar"><button type="button" data-theme-name="main">رنگ اصلی</button><button type="button" data-theme-name="candy">آبنباتی لایت</button><button type="button" data-theme-name="neon">نئونی</button></div>
+    <div class="exam-bar"><button type="button" id="flipAllBtn">برگرداندن همه</button><button type="button" id="examBtn">مرور شب امتحان</button></div>
+    <form class="add-form" id="addForm">
+      <input id="wordInput" placeholder="کلمه جدید برای بخش تلفظ (فقط همین بخش می‌ماند)" autocomplete="off">
+      <button type="submit">➕ اضافه کن</button>
+      <button type="button" id="updateAllBtn">🔄 آپدیت همه</button>
+    </form>
+
+    <div class="toolbar">
+      <input class="search" id="searchInput" placeholder="جست‌وجو در کلمات، معنی یا یادداشت...">
+      <button type="button" id="starFilterBtn">★ فقط منتخب‌ها</button>
+      <button type="button" id="focusBtn">🧠 حالت تمرکز ADHD</button>
+      <button type="button" id="listBtn">📋 کپی فهرست کلمه‌ها</button>
+      <button type="button" id="reviewBtn">🙈 حالت مرور</button>
+      <select id="voiceSelect" aria-label="صدای آمریکایی"></select>
+    </div>
+
+    <div class="panel-btns">
+      <button type="button" id="bulkBtn" aria-expanded="false" aria-controls="bulkPanel">➕ افزودن گروهی کلمه‌ها</button>
+      <button type="button" id="exportBtn" aria-expanded="false" aria-controls="exportPanel">📤 خروجی گرفتن</button>
+    </div>
+    <div class="panel" id="bulkPanel" hidden>
+      <label for="bulkTarget">اضافه شود به:</label>
+      <select id="bulkTarget">
+        <option value="pron">🔊 تلفظ</option>
+        <option value="meaning">🔄 معنی فارسی</option>
+        <option value="spelling">✍️ املا</option>
+        <option value="adjadv">💜 صفت/قید</option>
+      </select>
+      <textarea id="bulkInput" rows="8" dir="ltr" aria-label="فهرست کلمه‌های جدید" placeholder="هر خط یک کلمه (یا با ویرگول جدا کن)"></textarea>
+      <button type="button" id="bulkRun">➕ اضافه کن</button>
+    </div>
+    <div class="panel" id="exportPanel" hidden>
+      <label for="exportTarget">خروجی از بخش:</label>
+      <select id="exportTarget">
+        <option value="pron">🔊 تلفظ</option>
+        <option value="meaning">🔄 معنی فارسی</option>
+        <option value="spelling">✍️ املا</option>
+        <option value="adjadv">💜 صفت/قید</option>
+      </select>
+      <button type="button" id="exportRun">⬇️ دانلود فایل</button>
+    </div>
+    </div>
+
+    <p id="msg" role="status"></p>
+    <textarea id="listBox" readonly hidden rows="14" dir="auto" aria-label="فهرست کلمه‌ها" style="width:100%;margin-bottom:12px"></textarea>
+    <div class="focus-top" id="focusTop" hidden><button type="button" id="focusExit" aria-label="خروج از حالت تمرکز">✕</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="focus-nav" id="focusNav" hidden><button type="button" id="focusPrev">→ قبلی</button><button type="button" id="focusNext">بعدی ←</button></div>
+  </div>
+
+  <script>
+    /* مجموعه نهایی ۱۲ خانواده رنگ: [اصلی (border), روشن 1 (border/accent), روشن 2 (bg), روشن 3 (card bg)] */
+    let FAM = [[["#FFFDF0", "#FFF266"], ["#FFFDF0", "#FFF266"], ["#FFFDF0", "#FFF266"], ["#FFFDF0", "#FFF266"]], [["#FFFBEA", "#FFF48F"], ["#FFFBEA", "#FFF48F"], ["#FFFBEA", "#FFF48F"], ["#FFFBEA", "#FFF48F"]], [["#FFFCE8", "#FFF67A"], ["#FFFCE8", "#FFF67A"], ["#FFFCE8", "#FFF67A"], ["#FFFCE8", "#FFF67A"]], [["#FFFCED", "#FFEB85"], ["#FFFCED", "#FFEB85"], ["#FFFCED", "#FFEB85"], ["#FFFCED", "#FFEB85"]], [["#FFFDEB", "#FFF490"], ["#FFFDEB", "#FFF490"], ["#FFFDEB", "#FFF490"], ["#FFFDEB", "#FFF490"]], [["#FFF6F0", "#FFAE7A"], ["#FFF6F0", "#FFAE7A"], ["#FFF6F0", "#FFAE7A"], ["#FFF6F0", "#FFAE7A"]], [["#FFF7EC", "#FFB65C"], ["#FFF7EC", "#FFB65C"], ["#FFF7EC", "#FFB65C"], ["#FFF7EC", "#FFB65C"]], [["#FFF5EE", "#FF9A52"], ["#FFF5EE", "#FF9A52"], ["#FFF5EE", "#FF9A52"], ["#FFF5EE", "#FF9A52"]], [["#FFF6EB", "#FFA63D"], ["#FFF6EB", "#FFA63D"], ["#FFF6EB", "#FFA63D"], ["#FFF6EB", "#FFA63D"]], [["#FFF3F1", "#FF8A7A"], ["#FFF3F1", "#FF8A7A"], ["#FFF3F1", "#FF8A7A"], ["#FFF3F1", "#FF8A7A"]], [["#FFF2F8", "#FF6FBA"], ["#FFF2F8", "#FF6FBA"], ["#FFF2F8", "#FF6FBA"], ["#FFF2F8", "#FF6FBA"]], [["#FFF3F6", "#FF85A8"], ["#FFF3F6", "#FF85A8"], ["#FFF3F6", "#FF85A8"], ["#FFF3F6", "#FF85A8"]], [["#FFF3FB", "#FF80D5"], ["#FFF3FB", "#FF80D5"], ["#FFF3FB", "#FF80D5"], ["#FFF3FB", "#FF80D5"]], [["#FFF2F4", "#FF6F91"], ["#FFF2F4", "#FF6F91"], ["#FFF2F4", "#FF6F91"], ["#FFF2F4", "#FF6F91"]], [["#FFF6FA", "#FFA3CE"], ["#FFF6FA", "#FFA3CE"], ["#FFF6FA", "#FFA3CE"], ["#FFF6FA", "#FFA3CE"]], [["#F2FFF9", "#5FE3AE"], ["#F2FFF9", "#5FE3AE"], ["#F2FFF9", "#5FE3AE"], ["#F2FFF9", "#5FE3AE"]], [["#F8FFEF", "#B2E563"], ["#F8FFEF", "#B2E563"], ["#F8FFEF", "#B2E563"], ["#F8FFEF", "#B2E563"]], [["#F5FFF0", "#8FE06A"], ["#F5FFF0", "#8FE06A"], ["#F5FFF0", "#8FE06A"], ["#F5FFF0", "#8FE06A"]], [["#F0FFFD", "#4FE0D2"], ["#F0FFFD", "#4FE0D2"], ["#F0FFFD", "#4FE0D2"], ["#F0FFFD", "#4FE0D2"]], [["#F3FFF3", "#72E68C"], ["#F3FFF3", "#72E68C"], ["#F3FFF3", "#72E68C"], ["#F3FFF3", "#72E68C"]], [["#F1FAFF", "#5CCBFF"], ["#F1FAFF", "#5CCBFF"], ["#F1FAFF", "#5CCBFF"], ["#F1FAFF", "#5CCBFF"]], [["#F2FDFF", "#7FE3F5"], ["#F2FDFF", "#7FE3F5"], ["#F2FDFF", "#7FE3F5"], ["#F2FDFF", "#7FE3F5"]], [["#F4F6FF", "#93A8FF"], ["#F4F6FF", "#93A8FF"], ["#F4F6FF", "#93A8FF"], ["#F4F6FF", "#93A8FF"]], [["#F8F3FF", "#B98CFF"], ["#F8F3FF", "#B98CFF"], ["#F8F3FF", "#B98CFF"], ["#F8F3FF", "#B98CFF"]], [["#F7F4FF", "#A99BFF"], ["#F7F4FF", "#A99BFF"], ["#F7F4FF", "#A99BFF"], ["#F7F4FF", "#A99BFF"]], [["#FDF3FF", "#DF8CF5"], ["#FDF3FF", "#DF8CF5"], ["#FDF3FF", "#DF8CF5"], ["#FDF3FF", "#DF8CF5"]]];
+    const tone = (f, t) => [FAM[f][t][1], FAM[f][t][1], FAM[f][t][0], FAM[f][t][0]];
+    const PAL = FAM.map((_, f) => tone(f, 0));
+    const STORAGE_PREFIX = "flashcards_separate_v1_";
+    const TABS = ["pron", "meaning", "spelling", "adjadv"];
+    const $ = id => document.getElementById(id);
+
+    let state = {
+      tab: "pron",
+      focus: false,
+      focusIdx: 0,
+      sub: "adj",
+      review: false,
+      onlyStarred: false,
+      search: "",
+      openIds: new Set(),
+      flippedIds: new Set(),
+      editingIds: new Set(),
+      spellAnswers: {},
+      spellChecked: new Set(),
+      lists: { pron: [], meaning: [], spelling: [], adjadv: [] }
+    };
+
+    function loadLists() {
+      for (const t of TABS) {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + t) || "[]");
+          state.lists[t] = Array.isArray(raw) ? raw : [];
+        } catch (_) {
+          state.lists[t] = [];
+        }
+      }
+    }
+    loadLists();
+    const SEED_ADJADV = [{"id": "seed-adj-1", "kind": "adj", "word": "intense", "ipa": "ɪnˈtɛns", "faPron": "", "senses": [{"pos": "adjective", "fa": "شدید، پرحرارت", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-2", "kind": "adj", "word": "comprehensive", "ipa": "ˌkɑmprɪˈhɛnsɪv", "faPron": "", "senses": [{"pos": "adjective", "fa": "جامع، فراگیر", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-3", "kind": "adj", "word": "undeniable", "ipa": "ˌʌndɪˈnaɪəbəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "انکارناپذیر، مسلم", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-4", "kind": "adj", "word": "adequate", "ipa": "ˈædɪkwət", "faPron": "", "senses": [{"pos": "adjective", "fa": "کافی، مناسب", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-5", "kind": "adj", "word": "sufficient", "ipa": "səˈfɪʃənt", "faPron": "", "senses": [{"pos": "adjective", "fa": "کافی، بسنده", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-6", "kind": "adj", "word": "accurate", "ipa": "ˈækjərət", "faPron": "", "senses": [{"pos": "adjective", "fa": "دقیق، درست", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-7", "kind": "adj", "word": "great", "ipa": "ɡreɪt", "faPron": "", "senses": [{"pos": "adjective", "fa": "عالی، بزرگ", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-8", "kind": "adj", "word": "good", "ipa": "ɡʊd", "faPron": "", "senses": [{"pos": "adjective", "fa": "خوب", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-9", "kind": "adj", "word": "cautious", "ipa": "ˈkɔʃəs", "faPron": "", "senses": [{"pos": "adjective", "fa": "محتاط", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-10", "kind": "adj", "word": "logical", "ipa": "ˈlɑdʒɪkəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "منطقی", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-11", "kind": "adj", "word": "severe", "ipa": "səˈvɪr", "faPron": "", "senses": [{"pos": "adjective", "fa": "شدید، سخت، وخیم", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-12", "kind": "adj", "word": "excessive", "ipa": "ɪkˈsɛsɪv", "faPron": "", "senses": [{"pos": "adjective", "fa": "بیش از حد، زیاده", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-13", "kind": "adj", "word": "fertile", "ipa": "ˈfɜrtəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "حاصلخیز، بارور", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-14", "kind": "adj", "word": "fruitful", "ipa": "ˈfrutfəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "پربار، ثمربخش", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-15", "kind": "adj", "word": "radical", "ipa": "ˈrædɪkəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "ریشه‌ای، بنیادی، افراطی", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-16", "kind": "adj", "word": "fundamental", "ipa": "ˌfʌndəˈmɛntəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "اساسی، بنیادین", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-17", "kind": "adj", "word": "drastic", "ipa": "ˈdræstɪk", "faPron": "", "senses": [{"pos": "adjective", "fa": "شدید، اساسی (تغییر یا اقدام)", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-18", "kind": "adj", "word": "spontaneous", "ipa": "spɑnˈteɪniəs", "faPron": "", "senses": [{"pos": "adjective", "fa": "خودجوش، بی‌برنامه", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-19", "kind": "adj", "word": "daily", "ipa": "ˈdeɪli", "faPron": "", "senses": [{"pos": "adjective", "fa": "روزانه", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-20", "kind": "adj", "word": "clear", "ipa": "klɪr", "faPron": "", "senses": [{"pos": "adjective", "fa": "واضح، روشن، شفاف", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-21", "kind": "adj", "word": "vital", "ipa": "ˈvaɪtəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "حیاتی، بسیار مهم", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-22", "kind": "adj", "word": "necessary", "ipa": "ˈnɛsəˌsɛri", "faPron": "", "senses": [{"pos": "adjective", "fa": "ضروری، لازم", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-23", "kind": "adj", "word": "rare", "ipa": "rɛr", "faPron": "", "senses": [{"pos": "adjective", "fa": "نادر، کمیاب", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-24", "kind": "adj", "word": "scarce", "ipa": "skɛrs", "faPron": "", "senses": [{"pos": "adjective", "fa": "کمیاب، اندک", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-25", "kind": "adj", "word": "unanimous", "ipa": "juˈnænəməs", "faPron": "", "senses": [{"pos": "adjective", "fa": "متفق‌القول، به اتفاق آرا", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-26", "kind": "adj", "word": "fortunate", "ipa": "ˈfɔrtʃənət", "faPron": "", "senses": [{"pos": "adjective", "fa": "خوش‌شانس، خوشبخت", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-27", "kind": "adj", "word": "innovative", "ipa": "ˈɪnəˌveɪtɪv", "faPron": "", "senses": [{"pos": "adjective", "fa": "نوآورانه، خلاق", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-28", "kind": "adj", "word": "reckless", "ipa": "ˈrɛkləs", "faPron": "", "senses": [{"pos": "adjective", "fa": "بی‌پروا، بی‌ملاحظه", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-29", "kind": "adj", "word": "appropriate", "ipa": "əˈproʊpriət", "faPron": "", "senses": [{"pos": "adjective", "fa": "مناسب، شایسته", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-30", "kind": "adj", "word": "honest", "ipa": "ˈɑnəst", "faPron": "", "senses": [{"pos": "adjective", "fa": "صادق، روراست", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-31", "kind": "adj", "word": "available", "ipa": "əˈveɪləbəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "در دسترس، موجود", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-32", "kind": "adj", "word": "uneventful", "ipa": "ˌʌnɪˈvɛntfəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "بی‌حادثه، آرام، یکنواخت", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-33", "kind": "adj", "word": "tidy", "ipa": "ˈtaɪdi", "faPron": "", "senses": [{"pos": "adjective", "fa": "مرتب، منظم", "en": ""}], "note": "", "starred": false}, {"id": "seed-adj-34", "kind": "adj", "word": "illegal", "ipa": "ɪˈliɡəl", "faPron": "", "senses": [{"pos": "adjective", "fa": "غیرقانونی", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-1", "kind": "adv", "word": "intensively", "ipa": "ɪnˈtɛnsɪvli", "faPron": "", "senses": [{"pos": "adverb", "fa": "به‌صورت فشرده، متمرکز", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-2", "kind": "adv", "word": "undoubtedly", "ipa": "ʌnˈdaʊtɪdli", "faPron": "", "senses": [{"pos": "adverb", "fa": "بی‌تردید، بدون شک", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-3", "kind": "adv", "word": "unanimously", "ipa": "juˈnænəməsli", "faPron": "", "senses": [{"pos": "adverb", "fa": "به اتفاق آرا", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-4", "kind": "adv", "word": "economically", "ipa": "ˌɛkəˈnɑmɪkli", "faPron": "", "senses": [{"pos": "adverb", "fa": "از نظر اقتصادی، مقرون‌به‌صرفه", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-5", "kind": "adv", "word": "rarely", "ipa": "ˈrɛrli", "faPron": "", "senses": [{"pos": "adverb", "fa": "به‌ندرت", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-6", "kind": "adv", "word": "excessively", "ipa": "ɪkˈsɛsɪvli", "faPron": "", "senses": [{"pos": "adverb", "fa": "بیش از حد", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-7", "kind": "adv", "word": "drastically", "ipa": "ˈdræstɪkli", "faPron": "", "senses": [{"pos": "adverb", "fa": "به‌شدت، اساساً", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-8", "kind": "adv", "word": "definitely", "ipa": "ˈdɛfənətli", "faPron": "", "senses": [{"pos": "adverb", "fa": "قطعاً، حتماً", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-9", "kind": "adv", "word": "deliberately", "ipa": "dɪˈlɪbərətli", "faPron": "", "senses": [{"pos": "adverb", "fa": "عمداً، از روی قصد", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-10", "kind": "adv", "word": "accidentally", "ipa": "ˌæksəˈdɛntəli", "faPron": "", "senses": [{"pos": "adverb", "fa": "تصادفاً، اتفاقی", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-11", "kind": "adv", "word": "clearly", "ipa": "ˈklɪrli", "faPron": "", "senses": [{"pos": "adverb", "fa": "به‌وضوح، آشکارا", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-12", "kind": "adv", "word": "extremely", "ipa": "ɪkˈstrimli", "faPron": "", "senses": [{"pos": "adverb", "fa": "بی‌نهایت، فوق‌العاده", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-13", "kind": "adv", "word": "spontaneously", "ipa": "spɑnˈteɪniəsli", "faPron": "", "senses": [{"pos": "adverb", "fa": "خودجوش، بی‌اختیار", "en": ""}], "note": "", "starred": false}, {"id": "seed-adv-14", "kind": "adv", "word": "very", "ipa": "ˈvɛri", "faPron": "", "senses": [{"pos": "adverb", "fa": "خیلی، بسیار", "en": ""}], "note": "", "starred": false}];
+    try {
+      if (!localStorage.getItem(STORAGE_PREFIX + "adjadv_seeded")) {
+        const have = new Set(state.lists.adjadv.map(x => x.word));
+        state.lists.adjadv.push(...SEED_ADJADV.filter(x => !have.has(x.word)));
+        localStorage.setItem(STORAGE_PREFIX + "adjadv", JSON.stringify(state.lists.adjadv));
+        localStorage.setItem(STORAGE_PREFIX + "adjadv_seeded", "1");
+      }
+    } catch (_) { state.lists.adjadv = SEED_ADJADV.slice(); }
+    const kindOf = pos => /^adj|صفت/i.test(pos || "") ? "adj" : /^adv|قید/i.test(pos || "") ? "adv" : "";
+
+    function currentWords() { return state.lists[state.tab] || []; }
+    function save(tab = state.tab) {
+      try { localStorage.setItem(STORAGE_PREFIX + tab, JSON.stringify(state.lists[tab] || [])); } catch (_) {}
+    }
+    function setMsg(t) { $("msg").textContent = t; }
+
+    PAL.forEach(p => {
+      const i = document.createElement("i");
+      i.style.background = p[0];
+      $("stripe").append(i);
+    });
+
+    const ARPABET_TO_IPA = {
+      AA:"ɑː", AE:"æ", AH:"ʌ", AO:"ɔː", AW:"aʊ", AY:"aɪ",
+      B:"b", CH:"tʃ", D:"d", DH:"ð", EH:"ɛ", ER:"ɜːr", EY:"eɪ",
+      F:"f", G:"ɡ", HH:"h", IH:"ɪ", IY:"iː", JH:"dʒ", K:"k",
+      L:"l", M:"m", N:"n", NG:"ŋ", OW:"oʊ", OY:"ɔɪ", P:"p",
+      R:"r", S:"s", SH:"ʃ", T:"t", TH:"θ", UH:"ʊ", UW:"uː",
+      V:"v", W:"w", Y:"j", Z:"z", ZH:"ʒ"
+    };
+
+    function isArpabet(str) {
+      const tokens = String(str || "").trim().split(/\s+/).filter(Boolean);
+      if (!tokens.length) return false;
+      return tokens.every(t => /^[A-Z]{1,2}[012]?$/.test(t));
+    }
+
+    function arpabetToIpa(arp) {
+      const tokens = String(arp || "").trim().split(/\s+/).filter(Boolean);
+      let out = "";
+      for (const tok of tokens) {
+        const m = tok.match(/^([A-Z]{1,2})([012]?)$/);
+        if (!m) continue;
+        const [, ph, stress] = m;
+        const ipaPh = ARPABET_TO_IPA[ph] || ph.toLowerCase();
+        if (stress === "1") out += "ˈ" + ipaPh;
+        else if (stress === "2") out += "ˌ" + ipaPh;
+        else out += ipaPh;
+      }
+      return out;
+    }
+
+    function normalizeIpa(raw) {
+      const s = String(raw || "").replace(/^\/|\/$/g, "").trim();
+      if (!s) return "";
+      if (isArpabet(s)) return arpabetToIpa(s);
+      return s;
+    }
+
+    function ipaToPersian(ipa) {
+      const clean = normalizeIpa(ipa);
+      if (!clean) return "";
+      const chunks = clean.split(/(ˈ[^ˈˌ\s·,]+|ˌ[^ˈˌ\s·,]+|[^ˈˌ\s·,]+)/g).filter(Boolean);
+      const mapChunk = ch => {
+        if (/^[\s·,]+$/.test(ch)) return " ";
+        const isPrimary = ch.startsWith("ˈ");
+        const isSecondary = ch.startsWith("ˌ");
+        let s = ch
+          .replace(/^[ˈˌ]/, "")
+          .replace(/ː/g, "ـــ")
+          .replace(/dʒ/g, "ج")
+          .replace(/tʃ/g, "چ")
+          .replace(/ʃ/g, "ش")
+          .replace(/ʒ/g, "ژ")
+          .replace(/θ/g, "ث")
+          .replace(/ð/g, "ذ")
+          .replace(/ŋ/g, "نگ")
+          .replace(/aɪ/g, "آی")
+          .replace(/aʊ/g, "آو")
+          .replace(/ɔɪ/g, "اوی")
+          .replace(/oʊ/g, "او")
+          .replace(/eɪ/g, "ِی")
+          .replace(/iː/g, "ییی")
+          .replace(/uː/g, "ووو")
+          .replace(/ɑː/g, "آ")
+          .replace(/ɔː/g, "اُ")
+          .replace(/ɜː[rɹ]?|ɝ/g, "ِر")
+          .replace(/ə[rɹ]/g, "ِر")
+          .replace(/ɪə/g, "یِه")
+          .replace(/eə/g, "ِه")
+          .replace(/ʊə/g, "وُه")
+          .replace(/æ/g, "َ")
+          .replace(/ʌ/g, "َ")
+          .replace(/ə/g, "ِ")
+          .replace(/ɛ/g, "ِ")
+          .replace(/ɪ/g, "ِ")
+          .replace(/i/g, "ی")
+          .replace(/u/g, "وُ")
+          .replace(/b/g, "ب")
+          .replace(/d/g, "د")
+          .replace(/f/g, "ف")
+          .replace(/ɡ|g/g, "گ")
+          .replace(/h/g, "هـ")
+          .replace(/k/g, "ک")
+          .replace(/l/g, "ل")
+          .replace(/m/g, "م")
+          .replace(/n/g, "ن")
+          .replace(/p/g, "پ")
+          .replace(/[rɹ]/g, "ر")
+          .replace(/s/g, "س")
+          .replace(/t/g, "ت")
+          .replace(/v/g, "و")
+          .replace(/w/g, "و")
+          .replace(/j/g, "ی")
+          .replace(/z/g, "ز");
+        if (isPrimary) return `【${s}】`;
+        if (isSecondary) return `(${s})`;
+        return s;
+      };
+      return chunks.map(mapChunk).join(" ").replace(/\s+/g, " ").trim();
+    }
+
+    // [صدا، شکل اول هجا، شکل بعد از حرف]
+    const FA_VOWELS = [["aɪ","آی","ای"],["aʊ","آو","او"],["ɔɪ","اُی","ُی"],["oʊ","اُو","ُو"],["əʊ","اُو","ُو"],["eɪ","اِی","ِی"],
+      ["ɜːr","اِر","ِر"],["ɜr","اِر","ِر"],["ɝ","اِر","ِر"],["ɚ","اِر","ِر"],["iː","ای","ی"],["uː","او","و"],["ɑː","آ","ا"],["ɔː","آ","ا"],
+      ["i","ای","ی"],["u","او","و"],["ɑ","آ","ا"],["ɒ","آ","ا"],["ɔ","آ","ا"],["æ","اَ","َ"],["a","اَ","َ"],["ʌ","اَ","َ"],
+      ["ə","اِ","ِ"],["ɛ","اِ","ِ"],["e","اِ","ِ"],["ɪ","اِ","ِ"],["ʊ","اُ","ُ"],["o","اُ","ُ"]];
+    const FA_CONS = { "tʃ":"چ","dʒ":"ج",b:"ب",d:"د",f:"ف","ɡ":"گ",g:"گ",h:"ه",j:"ی",k:"ک",l:"ل","ɫ":"ل",m:"م",n:"ن",p:"پ",r:"ر","ɹ":"ر","ɾ":"د",
+      s:"س",t:"ت",v:"و",w:"و",z:"ز","ʃ":"ش","ʒ":"ژ","θ":"ث","ð":"ذ","ŋ":"نگ" };
+
+    function faSyllables(ipa) {
+      const src = normalizeIpa(ipa).replace(/[\u0361\u035C\u0329\u032F()]/g, "");
+      const units = [];
+      let i = 0, stress = false;
+      while (i < src.length) {
+        const rest = src.slice(i);
+        if (rest[0] === "ˈ") { stress = true; units.push({ cut: true, stress: true }); i++; continue; }
+        if (/^[ˌ.· -]/.test(rest)) { units.push({ cut: true }); i++; continue; }
+        const v = FA_VOWELS.find(x => rest.startsWith(x[0]));
+        if (v) { units.push({ v }); i += v[0].length; continue; }
+        const c = Object.keys(FA_CONS).find(k => rest.startsWith(k));
+        if (c) { units.push({ c }); i += c.length; continue; }
+        i++;
+      }
+      const sounds = units.filter(u => !u.cut);
+      const vowelAt = sounds.map((u, n) => u.v ? n : -1).filter(n => n >= 0);
+      if (!vowelAt.length) return [];
+      // هر هجا یک مصوت؛ صامت قبل از مصوت به همان هجا می‌رود
+      const starts = vowelAt.map((pos, k) => {
+        if (!k) return 0;
+        let at = pos;
+        if (sounds[at - 1] && sounds[at - 1].c && sounds[at - 1].c !== "ŋ") {
+          at--;
+          if (/^[rɹlwj]$/.test(sounds[at].c) && sounds[at - 1] && /^[pbtdkgɡfθ]$/.test(sounds[at - 1].c || "")) at--;
+          if (sounds[at - 1] && sounds[at - 1].c === "s" && /^[ptk]$/.test(sounds[at].c)) at--;
+        }
+        return at;
+      });
+      // جای تکیه
+      let count = 0, stressed = -1, pending = false;
+      units.forEach(u => {
+        if (u.cut) { if (u.stress) pending = true; return; }
+        if (pending) { stressed = count; pending = false; }
+        count++;
+      });
+      return starts.map((from, k) => {
+        const to = k + 1 < starts.length ? starts[k + 1] : sounds.length;
+        const part = sounds.slice(from, to);
+        const vi = part.findIndex(u => u.v);
+        const onset = part.slice(0, vi).map(u => FA_CONS[u.c]);
+        part.forEach((u, n) => { const next = part[n + 1] || sounds[from + n + 1]; u.fa = u.c === "ŋ" && next && /^[kɡg]$/.test(next.c || "") ? "ن" : FA_CONS[u.c]; });
+        const text = onset.join("ْ") + part[vi].v[onset.length ? 2 : 1] + part.slice(vi + 1).map(u => u.fa).join("");
+        return { text, stress: stress && stressed >= from && stressed < to && vowelAt.length > 1 };
+      });
+    }
+
+    function faPronView(w) {
+      const box = document.createElement("div");
+      box.className = "fa-pron";
+      const syls = faSyllables(w.ipa);
+      if (!syls.length) {
+        const plain = document.createElement("div");
+        plain.textContent = w.faPron || "هنوز فونتیک ثبت نشده؛ 🔄 آپدیت را بزن.";
+        box.append(plain);
+        return box;
+      }
+      const row = document.createElement("div");
+      row.className = "syls";
+      syls.forEach(x => {
+        const el = document.createElement("div");
+        el.className = "syl" + (x.stress ? " stress" : "");
+        const b = document.createElement("b");
+        b.textContent = x.text;
+        el.append(b);
+        row.append(el);
+      });
+      box.append(row);
+      return box;
+    }
+
+    function formatFaPronHtml(raw) {
+      const s = String(raw || "")
+        .replace(/[rɹ]/g, "ر")
+        .replace(/·/g, " ");
+      const escaped = s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      const withStress = escaped.replace(/【([^】]+)】/g, '<span class="stress-box">$1</span>');
+      return withStress.replace(/([َُِ])/g, '<span class="haraka">$1</span>');
+    }
+
+    function guessFaPron(ipa, word) {
+      const converted = ipaToPersian(ipa);
+      if (converted) return converted;
+      return "در حال انتظار برای فونتیک (دکمه 🔄 آپدیت یا ✏️ ویرایش)";
+    }
+
+    async function fetchDatamuse(word) {
+      try {
+        const res = await fetch("https://api.datamuse.com/words?sp=" + encodeURIComponent(word) + "&md=dpr&max=1");
+        if (!res.ok) return null;
+        const arr = await res.json();
+        return (arr && arr[0]) || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fetchFreeDict(word) {
+      try {
+        const res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
+        if (!res.ok) return null;
+        const data = await res.json();
+        return (Array.isArray(data) && data[0]) || null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function translateToPersian(text) {
+      if (!text) return "";
+      try {
+        const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=en|fa";
+        const res = await fetch(url);
+        if (!res.ok) return "";
+        const data = await res.json();
+        const t = data && data.responseData && data.responseData.translatedText;
+        if (!t || /MYMEMORY WARNING/i.test(t) || t.toLowerCase() === text.toLowerCase()) return "";
+        return t.trim();
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function mapDmPos(tags) {
+      if (!Array.isArray(tags)) return "";
+      if (tags.includes("n")) return "noun";
+      if (tags.includes("v")) return "verb";
+      if (tags.includes("adj")) return "adjective";
+      if (tags.includes("adv")) return "adverb";
+      return "";
+    }
+
+    const sampleReady = window.claude && window.claude.use ? window.claude.use("sample").catch(() => null) : Promise.resolve(null);
+
+    async function getJson(url) {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+      try { const r = await fetch(url, { signal: c.signal }); return r.ok ? await r.json() : (r.status === 404 ? {} : null); }
+      catch (_) { return null; }
+      finally { clearTimeout(t); }
+    }
+    const POS = { n: "noun", v: "verb", adj: "adjective", adv: "adverb" };
+
+    async function fetchWordInfo(rawWord) {
+      const word = stripEmojis(rawWord).toLowerCase(), q = encodeURIComponent(word);
+      const clean = v => String(v || "").replace(/[<>&]/g, "");
+      try {
+        const sample = await sampleReady;
+        if (sample) {
+          const r = await sample.json('English-Persian learner dictionary. Word: ' + JSON.stringify(word) + '. Reply with JSON only: {"ipa":string,"senses":[{"pos":string,"fa":string,"en":string}]}. ipa = General American IPA without slashes; fa = common Persian meanings separated by "، "; max 3 senses. Unknown word: empty values.');
+          const ipa = clean(r.ipa);
+          return { ipa, faPron: ipa ? ipaToPersian(ipa) : "", senses: (r.senses || []).slice(0, 3).map(x => ({ pos: clean(x.pos), fa: clean(x.fa), en: clean(x.en) })) };
+        }
+      } catch (_) {}
+      const [dict, dm, g] = await Promise.all([
+        getJson("https://api.dictionaryapi.dev/api/v2/entries/en/" + q),
+        getJson("https://api.datamuse.com/words?sp=" + q + "&md=dpr&max=1"),
+        getJson("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=fa&dt=t&dt=bd&q=" + q)
+      ]);
+      const entry = Array.isArray(dict) ? dict[0] : null;
+      const hit = Array.isArray(dm) && dm[0] && dm[0].word === word ? dm[0] : null;
+      const groups = (g && g[1]) || [];
+      let ipa = "";
+      const pron = hit && (hit.tags || []).find(t => t.startsWith("pron:"));
+      if (pron) ipa = arpabetWithSchwa(pron.slice(5));
+      if (!ipa && entry) ipa = normalizeIpa(entry.phonetic || ((entry.phonetics || []).find(p => p.text) || {}).text);
+      let fa = "";
+      if (g && g[0]) fa = g[0].map(x => x[0] || "").join("").trim();
+      if (!/[\u0600-\u06FF]/.test(fa)) fa = "";
+      if (!fa && !groups.length) { const t = await translateToPersian(word); if (/[\u0600-\u06FF]/.test(t)) fa = t; }
+      const known = entry || hit || groups.length;
+      if (!known && (dict === null || dm === null)) throw new Error("offline");
+      const meanings = (entry && entry.meanings) || [];
+      const enOf = pos => { const m = meanings.find(x => x.partOfSpeech === pos); return clean(m && m.definitions[0] && m.definitions[0].definition); };
+      let senses = groups.slice(0, 3).map(x => ({ pos: x[0], fa: clean(x[1].slice(0, 3).join("، ")), en: enOf(x[0]) }));
+      if (!senses.length && known && fa) {
+        const tags = ((hit && hit.tags) || []).map(t => POS[t]).filter(Boolean);
+        const list = meanings.length ? meanings.map(m => m.partOfSpeech) : (tags.length ? tags : ["word"]);
+        senses = list.slice(0, 3).map((pos, i) => ({ pos, fa: i ? "" : clean(fa), en: enOf(pos) })).filter(x => x.fa || x.en);
+      }
+      if (known && !senses.some(x => x.fa)) throw new Error("no-translation");
+      return { ipa, faPron: ipa ? ipaToPersian(ipa) : "", senses };
+    }
+    function arpabetWithSchwa(a) {
+      return a.trim().split(/\s+/).map(t => t === "AH0" ? "ə" : arpabetToIpa(t)).join("");
+    }
+
+    let voices = [];
+    function loadVoices() {
+      if (!window.speechSynthesis) return;
+      voices = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+      const sel = $("voiceSelect");
+      sel.textContent = "";
+      if (!voices.length) {
+        const o = document.createElement("option");
+        o.textContent = "en-US (default)";
+        sel.append(o);
+        return;
+      }
+      voices.forEach(v => {
+        const o = document.createElement("option");
+        o.value = v.name;
+        o.textContent = v.name;
+        sel.append(o);
+      });
+    }
+    loadVoices();
+    if (window.speechSynthesis) speechSynthesis.onvoiceschanged = loadVoices;
+
+    function stripEmojis(text) {
+      return String(text || "")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{1F900}-\u{1F9FF}\u{1F1E6}-\u{1F1FF}]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speak(word, rate = 0.92) {
+      if (!window.speechSynthesis) { setMsg("مرورگر از پخش صدا پشتیبانی نمی‌کند."); return; }
+      const clean = stripEmojis(word);
+      if (!clean) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "en-US";
+      u.rate = rate;
+      const v = voices.find(x => x.name === $("voiceSelect").value);
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    }
+
+    function compareSpelling(guess, target) {
+      const a = stripEmojis(guess || "").toLowerCase();
+      const b = stripEmojis(target || "").toLowerCase();
+      const maxLen = Math.max(a.length, b.length);
+      let html = "";
+      for (let i = 0; i < maxLen; i++) {
+        const chA = a[i] || "·";
+        const chB = b[i] || "";
+        const ok = a[i] && a[i] === chB;
+        html += `<span class="${ok ? "ok" : "bad"}">${chA}</span>`;
+      }
+      return { exact: a === b, html };
+    }
+
+    /* --- تمرین شدوینگ و ضبط: فقط بخش تلفظ --- */
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const practice = { listening: null, sr: null, rec: null, recId: null, starting: false, player: null, audio: {}, status: {}, open: new Set() };
+
+    function audioDb(mode, run) {
+      return new Promise(resolve => {
+        try {
+          const open = indexedDB.open("flash_audio", 1);
+          open.onupgradeneeded = () => open.result.createObjectStore("a");
+          open.onerror = () => resolve();
+          open.onsuccess = () => {
+            const tx = open.result.transaction("a", mode);
+            run(tx.objectStore("a"));
+            tx.oncomplete = () => { open.result.close(); resolve(); };
+            tx.onerror = tx.onabort = () => { setMsg("صدا ذخیره نشد؛ حافظه مرورگر پر است."); open.result.close(); resolve(); };
+          };
+        } catch (_) { resolve(); }
+      });
+    }
+    function dropAudio(key) { delete practice.audio[key]; audioDb("readwrite", st => st.delete(key)); }
+    const pronWord = id => [...state.lists.pron, ...state.lists.adjadv.flatMap(x => [x, ...(x.pair || [])])].find(x => x.id === id);
+    const savePractice = () => { save("pron"); save("adjadv"); };
+    const normWords = t => " " + String(t || "").toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']+/g, " ").trim() + " ";
+
+    function canon(t) {
+      return normWords(t).trim().split(" ").map(x => x
+        .replace(/ys(e|es|ed|ing)$/, "yz$1")
+        .replace(/is(e|es|ed|ing|ation|ations)$/, "iz$1")
+        .replace(/our(s|ed|ing)?$/, "or$1")
+        .replace(/tre(s)?$/, "ter$1")).join("");
+    }
+    const sameWord = (heard, word) => normWords(heard).includes(normWords(word)) || canon(heard) === canon(word) ||
+      normWords(heard).trim().split(" ").some(x => canon(x) === canon(word));
+
+    function stopSound() {
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      if (practice.player) { practice.player.pause(); practice.player = null; }
+    }
+    function cancelListening() {
+      const sr = practice.sr;
+      practice.sr = null; practice.listening = null;
+      if (sr) { sr.onresult = sr.onerror = sr.onend = null; try { sr.abort(); } catch (_) {} }
+    }
+
+    function checkWord(id) {
+      if (practice.listening) { try { practice.sr.stop(); } catch (_) { cancelListening(); render(); } return; }
+      const w = pronWord(id);
+      if (!w) return;
+      const say = t => { practice.status[id] = t; setMsg(t); };
+      if (!SpeechRec) { say("این مرورگر تشخیص گفتار ندارد. صفحه را در Chrome باز کن."); render(); return; }
+      stopSound();
+      let heard = "", error = "";
+      try {
+        const sr = new SpeechRec();
+        sr.lang = "en-US";
+        sr.continuous = false;
+        sr.interimResults = true;
+        sr.onresult = e => { heard = Array.from(e.results).map(r => r[0].transcript).join(" ").trim(); };
+        sr.onerror = e => { error = e.error; };
+        sr.onend = () => {
+          practice.sr = null; practice.listening = null;
+          const orig = pronWord(id);
+          if (!orig) return;
+          if (error === "not-allowed" || error === "service-not-allowed") say("میکروفون در دسترس نیست. صفحه را از لینک https در Chrome باز کن و اجازه Microphone را بده.");
+          else if (error === "network") say("خطای شبکه در تشخیص گفتار. اینترنت یا VPN را بررسی کن.");
+          else if (!heard) say("کلمه شنیده نشد. دوباره امتحان کن.");
+          else {
+            const ok = sameWord(heard, orig.word);
+            (orig.tries = orig.tries || []).push({ at: Date.now(), heard, ok });
+            savePractice();
+            say(ok ? "✅ درست تلفظ کردی." : `❌ هنوز درست نیست. کلمه کارت: «${orig.word}» · شنیده شد: «${heard}»`);
+          }
+          render();
+        };
+        practice.sr = sr; practice.listening = id;
+        sr.start();
+        say("🎙️ گوش می‌دهم... کلمه را بگو.");
+      } catch (_) {
+        cancelListening();
+        say("تشخیص گفتار شروع نشد. دوباره امتحان کن.");
+      }
+      render();
+    }
+
+    function practiceView(w, sayBtn) {
+      const box = document.createElement("div");
+      box.className = "practice";
+      const btn = (text, cls, fn) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = cls; b.textContent = text; b.onclick = fn;
+        return b;
+      };
+      const orig = pronWord(w.id);
+      const tries = orig.tries || [];
+      const listening = practice.listening === w.id;
+      const grid = document.createElement("div");
+      grid.className = "pair";
+      sayBtn.textContent = "🔊 تلفظ آمریکایی";
+      grid.append(sayBtn, btn(listening ? "⏹ توقف و بررسی" : "🎙️ شدو و بررسی", "shadow" + (listening ? " on" : ""), () => checkWord(w.id)));
+      const log = document.createElement("div");
+      log.className = "log";
+      box.append(grid, log);
+      if (practice.status[w.id]) {
+        const st = document.createElement("div");
+        st.className = "pstatus";
+        st.textContent = practice.status[w.id];
+        log.append(st);
+      }
+
+      const history = (key, title, list, line) => {
+        if (!list.length) return;
+        const d = document.createElement("details");
+        d.open = practice.open.has(w.id + key);
+        d.ontoggle = () => d.open ? practice.open.add(w.id + key) : practice.open.delete(w.id + key);
+        const sum = document.createElement("summary");
+        sum.textContent = title;
+        d.append(sum);
+        list.map((x, n) => ({ x, n })).reverse().forEach(({ x, n }) => d.append(line(x, n)));
+        log.append(d);
+      };
+      const row = (text, ...buttons) => {
+        const r = document.createElement("div");
+        r.className = "prow";
+        const span = document.createElement("span");
+        span.textContent = text;
+        r.append(span, ...buttons);
+        return r;
+      };
+      const when = at => new Date(at).toLocaleString("fa-IR", { dateStyle: "short", timeStyle: "short" });
+      const okCount = tries.filter(t => t.ok).length;
+      const pct = tries.length ? Math.round(okCount / tries.length * 100) : 0;
+      history("t", `📚 نتیجه تمرین‌ها: ${tries.length} · ✅ ${pct}% درست · ❌ ${100 - pct}% غلط`, tries, (t, n) =>
+        row(`${n + 1}. ${t.ok ? "✅ درست" : "❌ غلط"} — «${t.heard}» · ${when(t.at)}`, btn("🗑", "", () => {
+          orig.tries = orig.tries.filter(x => x !== t); savePractice(); render();
+        })));
+      return box;
+    }
+
+    const topFa = x => [...new Set((x.senses || []).flatMap(y => String(y.fa || "").split(/[،,؛;](?![^()]*\))/)).map(t => t.trim()).filter(Boolean))].slice(0, 3).join("، ") || "معنی ثبت نشده";
+
+    // دو صفت/قید هم‌خانواده در یک کارت
+    async function addPair(words) {
+      const word = words.join(" / ");
+      const old = state.lists.adjadv.find(x => x.word === word);
+      if (old) { state.sub = old.kind; render(); setMsg("این جفت قبلاً اضافه شده است."); return; }
+      setMsg(`در حال دریافت «${word}»...`);
+      try {
+        const infos = await Promise.all(words.map(fetchWordInfo));
+        const bad = words.filter((x, i) => !infos[i].senses.length);
+        if (bad.length) { setMsg(`«${bad.join("، ")}» شناخته نشد و اضافه نشد.`); return; }
+        if (state.lists.adjadv.some(x => x.word === word)) return;
+        const kind = infos[0].senses.map(x => kindOf(x.pos)).find(Boolean) || "adj";
+        const id = String(Date.now()) + Math.random().toString(16).slice(2, 6);
+        const pair = words.map((x, i) => {
+          const own = infos[i].senses.filter(y => kindOf(y.pos) === kind);
+          return { id: id + "-" + i, word: x, ipa: infos[i].ipa, faPron: infos[i].faPron, senses: own.length ? own : infos[i].senses };
+        });
+        state.lists.adjadv.push({ id, kind, word, pair, ipa: "", faPron: "", senses: pair.flatMap(x => x.senses), note: "", starred: false });
+        save("adjadv");
+        state.sub = kind;
+        $("wordInput").value = "";
+        render();
+        setMsg(`کارت ×2 «${word}» اضافه شد.`);
+      } catch (_) {
+        setMsg("دریافت انجام نشد؛ دوباره «اضافه کن» را بزن.");
+      }
+    }
+
+    function meaningsBox(w, withEn) {
+      const box = document.createElement("div");
+      box.className = "meanings";
+      const list = w.senses || [];
+      if (!list.length) box.textContent = "معنی فارسی هنوز ثبت نشده؛ 🔄 آپدیت یا ✏️ ویرایش را بزن.";
+      list.forEach((x, n) => {
+        const item = document.createElement("div");
+        item.className = "m-item";
+        const pos = document.createElement("span");
+        pos.className = "pos";
+        pos.textContent = x.pos || "word";
+        const fa = document.createElement("div");
+        fa.textContent = (withEn ? "" : (n + 1) + ". ") + (x.fa || "معنی فارسی ثبت نشده");
+        item.append(pos, fa);
+        if (withEn && x.en) {
+          const en = document.createElement("div");
+          en.className = "en-def";
+          en.textContent = (n + 1) + ". " + x.en;
+          item.append(en);
+        }
+        box.append(item);
+      });
+      return box;
+    }
+
+    const openFolds = new Set(), backTabs = new Set();
+    let examView = false;
+    function examList(grid) {
+      const q = state.search.trim().toLowerCase();
+      const list = currentWords().filter(w => (!state.onlyStarred || w.starred) && (!q || [w.word, w.note, ...(w.senses || []).map(x => x.fa)].join(" ").toLowerCase().includes(q)));
+      const groups = state.tab === "adjadv" ? [[state.sub === "adj" ? "صفت‌ها" : "قیدها", list.filter(x => x.kind === state.sub)]] : [["", list]];
+      const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text || ""; return e; };
+      groups.forEach(([title, items]) => {
+        const words = items.flatMap(x => x.pair || [x]);
+        if (title) grid.append(el("h2", "exam-title", `${title} (${words.length})`));
+        words.forEach((w, i) => {
+          const row = el("div", "exam-row"), en = el("button", "exam-en", `${i + 1}. ${w.word}`);
+          en.type = "button"; en.dir = "ltr"; en.onclick = () => speak(w.word);
+          const pron = faSyllables(w.ipa).map(x => x.text).join(" · ") || w.faPron || "";
+          row.append(en, el("div", "exam-fa", topFa(w)), el("div", "exam-pron", pron));
+          grid.append(row);
+        });
+      });
+      if (!groups[0][1].length) grid.append(el("div", "panel", "کلمه‌ای برای مرور نیست."));
+    }
+    function fold(card, id) {
+      card.querySelectorAll("button:not(.star), summary, .diff").forEach(el => el.childNodes.forEach(n => {
+        if (n.nodeType === 3) n.textContent = n.textContent.replace(/[\p{Extended_Pictographic}\uFE0F↩]/gu, "").trim();
+      }));
+      const main = document.createElement("div"); main.className = "main";
+      const chips = document.createElement("div"); chips.className = "chips";
+      const panels = [];
+      const add = (el, label, key) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+        const set = () => { const on = openFolds.has(id + key); el.hidden = !on; b.setAttribute("aria-expanded", String(on)); };
+        b.onclick = () => { openFolds.has(id + key) ? openFolds.delete(id + key) : openFolds.add(id + key); set(); };
+        set(); chips.append(b); panels.push(el);
+      };
+      card.querySelectorAll(".fa-pron").forEach((el, i) => add(el, i ? "تلفظ فارسی ۲" : "تلفظ فارسی", "p" + i));
+      if (state.tab === "pron" || state.tab === "spelling") {
+        const m = card.querySelector("div.meanings"); if (m) add(m, "معنی", "m");
+      }
+      const note = card.querySelector(".note-box");
+      if (note.style.visibility !== "hidden") add(note, "یادداشت", "n"); else note.remove();
+      add(card.querySelector(":scope > .row"), "بیشتر", "r");
+      if (backTabs.has(state.tab) && (state.tab === "pron" || state.tab === "spelling")) {
+        const w = currentWords().find(x => x.id === id);
+        const back = card.querySelector("div.meanings") || (w && meaningsBox(w, false));
+        if (w && state.tab === "spelling") { const d = document.createElement("div"); d.className = "word"; d.dir = "ltr"; d.style.textAlign = "center"; d.textContent = w.word; card.append(d); }
+        if (back) { back.hidden = false; const i = panels.indexOf(back); if (i > -1) { panels.splice(i, 1); [...chips.children][i].remove(); } card.append(back); }
+      }
+      const top = card.querySelector(".card-top");
+      [...card.children].forEach(el => { if (el !== top && !panels.includes(el)) main.append(el); });
+      const extra = document.createElement("div"); extra.className = "extra";
+      const flip = main.querySelector("button.cover:not(.meanings)"), face = main.querySelector(".face");
+      if (flip && face) face.onclick = e => { if (!e.target.closest("button,input,textarea,summary,details")) flip.click(); };
+      const word = main.querySelector(".head .word");
+      if (state.tab === "pron" && word) word.onclick = () => speak(word.textContent);
+      if (state.tab === "spelling") {
+        const play = document.createElement("button"); play.type = "button"; play.className = "play"; play.textContent = "🔊";
+        play.setAttribute("aria-label", "شنیدن کلمه");
+        const say = main.querySelector("button.say"); play.onclick = () => say.click();
+        main.prepend(play);
+        const inp = main.querySelector(".spell-input"), check = main.querySelector("button.wide");
+        inp.onkeydown = e => { if (e.key === "Enter") check.click(); };
+      }
+      main.querySelectorAll(".practice, .pair, button.cover:not(.meanings), button.wide").forEach(el => { if (!el.parentElement.closest(".practice")) extra.append(el); });
+      extra.append(chips, ...panels);
+      const dots = document.createElement("button"); dots.type = "button"; dots.className = "dots"; dots.textContent = "⋯";
+      dots.setAttribute("aria-label", "گزینه‌های کارت");
+      const show = () => { const on = openFolds.has(id + "x"); extra.hidden = !on; card.classList.toggle("open", on); dots.setAttribute("aria-expanded", String(on)); };
+      dots.onclick = () => { openFolds.has(id + "x") ? openFolds.delete(id + "x") : openFolds.add(id + "x"); show(); };
+      show();
+      card.append(main, dots, extra);
+    }
+
+    function render() {
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+
+      const tabNames = { pron: "تلفظ", meaning: "معنی فارسی", spelling: "املا", adjadv: "صفت/قید" };
+      $("subtabs").hidden = state.tab !== "adjadv";
+      document.querySelectorAll("#subtabs button").forEach(b => b.classList.toggle("active", b.dataset.sub === state.sub));
+      const words = currentWords().filter(w => state.tab !== "adjadv" || w.kind === state.sub);
+      const q = state.search.trim().toLowerCase();
+      const filtered = words
+        .map((w, idx) => ({ ...w, num: idx + 1 }))
+        .filter(w => {
+          if (state.onlyStarred && !w.starred) return false;
+          if (!q) return true;
+          const hay = [w.word, w.ipa, w.faPron, w.note, ...(w.senses || []).map(s => (s.pos || "") + " " + (s.fa || ""))].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+      const grid = $("grid");
+      grid.textContent = "";
+      state.focusIdx = Math.max(0, Math.min(state.focusIdx, filtered.length - 1));
+      document.body.classList.toggle("focus", state.focus);
+      $("focusTop").hidden = $("focusNav").hidden = !state.focus;
+      $("focusPrev").disabled = state.focusIdx <= 0;
+      $("focusNext").disabled = state.focusIdx >= filtered.length - 1;
+
+      grid.classList.toggle("exam", examView);
+      $("flipAllBtn").hidden = examView;
+      $("flipAllBtn").textContent = backTabs.has(state.tab) ? "برگشت همه به رو" : "برگرداندن همه";
+      $("examBtn").textContent = examView ? "برگشت به کارت‌ها" : "مرور شب امتحان";
+      if (examView) { examList(grid); return; }
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "panel";
+        empty.textContent = words.length
+          ? "هیچ کلمه‌ای با این فیلتر پیدا نشد."
+          : `بخش «${tabNames[state.tab]}» کاملاً خام است. کلمه‌ای که اینجا اضافه کنی فقط در همین بخش می‌ماند.`;
+        grid.append(empty);
+        return;
+      }
+
+      // جدیدترین کلمه بالا نشان داده می‌شود؛ شماره و رنگ هر کارت ثابت می‌ماند
+      filtered.reverse();
+
+      (state.focus ? [filtered[state.focusIdx]] : filtered).forEach(w => {
+        const mixWhite = (hex, amt) => {
+          const h = hex.replace("#", "");
+          const r = parseInt(h.slice(0, 2), 16);
+          const g = parseInt(h.slice(2, 4), 16);
+          const b = parseInt(h.slice(4, 6), 16);
+          const nr = Math.round(r + (255 - r) * amt);
+          const ng = Math.round(g + (255 - g) * amt);
+          const nb = Math.round(b + (255 - b) * amt);
+          return "#" + [nr, ng, nb].map(x => x.toString(16).padStart(2, "0")).join("");
+        };
+        const p = state.tab === "adjadv" ? tone(w.kind === "adj" ? 14 : 23, 0)
+          : tone((w.num - 1) % FAM.length, state.tab === "pron" ? 0 : (state.tab === "meaning" ? 2 : 3));
+        const card = document.createElement("article");
+        card.className = "card";
+        ["--m","--c1","--c2","--c3"].forEach((v, i) => card.style.setProperty(v, p[i]));
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = w.pair ? `#${w.num} · ×2` : `#${w.num}`;
+
+        const starBtn = document.createElement("button");
+        starBtn.type = "button";
+        starBtn.textContent = w.starred ? "★" : "☆";
+        starBtn.className = "star" + (w.starred ? " on" : "");
+        starBtn.setAttribute("aria-label", "نشان‌کردن کارت");
+        starBtn.setAttribute("aria-pressed", String(!!w.starred));
+        starBtn.onclick = () => {
+          const orig = state.lists[state.tab].find(x => x.id === w.id);
+          if (orig) { orig.starred = !orig.starred; save(); render(); }
+        };
+        top.append(badge, starBtn);
+        card.append(top);
+
+        if (state.tab === "pron") {
+          const head = document.createElement("div");
+          head.className = "head";
+          const wordEl = document.createElement("div");
+          wordEl.className = "word";
+          wordEl.textContent = w.word;
+          head.append(wordEl);
+
+          const ipaEl = document.createElement("div");
+          ipaEl.className = "ipa";
+          const normIpa = normalizeIpa(w.ipa).replace(/ɹ/g, "r");
+          ipaEl.textContent = normIpa ? `/${normIpa}/` : "/فونتیک ثبت نشده/";
+          head.append(ipaEl);
+
+          const faPronEl = faPronView(w);
+
+          const sayBtn = document.createElement("button");
+          sayBtn.type = "button";
+          sayBtn.className = "say";
+          sayBtn.textContent = "🔊 تلفظ آمریکایی";
+          sayBtn.onclick = () => speak(w.word, 0.92);
+
+          card.append(head, faPronEl, practiceView(w, sayBtn));
+
+          const isHidden = state.review && !state.openIds.has(w.id);
+          if (isHidden) {
+            const revBtn = document.createElement("button");
+            revBtn.type = "button";
+            revBtn.className = "cover meanings";
+            revBtn.textContent = "👀 دیدن نقش و معنی";
+            revBtn.onclick = () => { state.openIds.add(w.id); render(); };
+            card.append(revBtn);
+          } else {
+            card.append(meaningsBox(w, true));
+          }
+        } else if (state.tab === "adjadv") {
+          const flipped = state.flippedIds.has(w.id);
+          const flipBox = document.createElement("div");
+          flipBox.className = "flip-box";
+          const flipBtn = document.createElement("button");
+          flipBtn.type = "button";
+          flipBtn.className = "cover";
+          flipBtn.textContent = flipped ? "↩️ برگشت به فارسی" : "🔄 دیدن انگلیسی";
+          flipBtn.onclick = () => {
+            if (flipped) { cancelListening(); state.flippedIds.delete(w.id); }
+            else state.flippedIds.add(w.id);
+            render();
+          };
+          const face = document.createElement("div");
+          face.className = "face" + (w.pair && flipped ? " double" : "");
+          if (!flipped) {
+            const front = document.createElement("div");
+            front.className = "front";
+            // حداکثر ۳ معنی رایج، بدون تکرار؛ در کارت ×2 هر کلمه جدا
+            if (w.pair) w.pair.forEach((x, i) => {
+              const line = document.createElement("div");
+              line.textContent = `${i + 1}. ${topFa(x)}`;
+              front.append(line);
+            });
+            else front.textContent = topFa(w);
+            flipBox.append(front);
+            face.append(flipBox);
+            card.append(face, flipBtn);
+          } else {
+            (w.pair || [w]).forEach(x => {
+              const head = document.createElement("div");
+              head.className = "head";
+              const wordEl = document.createElement("div");
+              wordEl.className = "word";
+              wordEl.textContent = x.word;
+              const ipaEl = document.createElement("div");
+              ipaEl.className = "ipa";
+              ipaEl.textContent = x.ipa ? `/${normalizeIpa(x.ipa)}/` : "";
+              head.append(wordEl, ipaEl);
+              const box = document.createElement("div");
+              box.className = "flip-box";
+              box.append(head);
+              const sayBtn = document.createElement("button");
+              sayBtn.type = "button";
+              sayBtn.className = "say";
+              sayBtn.onclick = () => speak(x.word, 0.92);
+              face.append(box, faPronView(x), practiceView(x, sayBtn));
+            });
+            card.append(face, flipBtn);
+          }
+        } else if (state.tab === "meaning") {
+          const flipped = state.flippedIds.has(w.id);
+          const face = document.createElement("div");
+          face.className = "face";
+          if (!flipped) {
+            const flipBox = document.createElement("div");
+            flipBox.className = "flip-box";
+            const wordEl = document.createElement("div");
+            wordEl.className = "word";
+            wordEl.style.direction = "ltr";
+            wordEl.textContent = w.word;
+            const ipaEl = document.createElement("div");
+            ipaEl.className = "ipa";
+            ipaEl.textContent = w.ipa ? "/" + w.ipa + "/" : "";
+            flipBox.append(wordEl, ipaEl);
+            face.append(flipBox);
+          } else {
+            face.append(meaningsBox(w, false), faPronView(w));
+          }
+          const flipBtn = document.createElement("button");
+          flipBtn.type = "button";
+          flipBtn.className = "cover";
+          flipBtn.textContent = flipped ? "↩️ دیدن روی کارت" : "🔄 برگرداندن کارت";
+          flipBtn.onclick = () => {
+            flipped ? state.flippedIds.delete(w.id) : state.flippedIds.add(w.id);
+            render();
+          };
+          const sayBtn = document.createElement("button");
+          sayBtn.type = "button";
+          sayBtn.className = "say";
+          sayBtn.textContent = "🔊 پخش تلفظ";
+          sayBtn.onclick = () => speak(w.word, 0.92);
+          const pair = document.createElement("div");
+          pair.className = "pair";
+          pair.append(sayBtn, flipBtn);
+          card.append(face, pair);
+        } else {
+          const audioRow = document.createElement("div");
+          audioRow.className = "pair";
+          const b1 = document.createElement("button");
+          b1.type = "button";
+          b1.className = "say";
+          b1.textContent = "🔊 شنیدن عادی";
+          b1.onclick = () => speak(w.word, 0.95);
+          const b2 = document.createElement("button");
+          b2.type = "button";
+          b2.textContent = "🐢 آهسته";
+          b2.onclick = () => speak(w.word, 0.65);
+          audioRow.append(b1, b2);
+
+          const hint = meaningsBox(w, false);
+
+          const inp = document.createElement("input");
+          inp.className = "spell-input";
+          inp.placeholder = "املای کلمه را تایپ کن...";
+          inp.value = state.spellAnswers[w.id] || "";
+          inp.oninput = e => { state.spellAnswers[w.id] = e.target.value; };
+
+          const checkBtn = document.createElement("button");
+          checkBtn.type = "button";
+          checkBtn.textContent = "✅ بررسی املا";
+          checkBtn.className = "wide";
+          checkBtn.onclick = () => { state.spellChecked.add(w.id); render(); };
+
+          card.append(audioRow, hint, inp, checkBtn);
+          // تلفظ فارسی فقط بعد از بررسی املا، تا سرنخ ندهد
+          if (state.spellChecked.has(w.id)) card.append(faPronView(w));
+
+          if (state.spellChecked.has(w.id)) {
+            const cmp = compareSpelling(state.spellAnswers[w.id], w.word);
+            const res = document.createElement("div");
+            res.className = "diff";
+            res.innerHTML = `${cmp.exact ? "✅ درست!" : "❌ نیاز به تمرین"} — ${cmp.html} <br><small>پاسخ: ${w.word} ${w.ipa ? "/" + w.ipa + "/" : ""}</small>`;
+            card.append(res);
+          }
+        }
+
+        if (state.editingIds.has(w.id)) {
+          const eb = document.createElement("div");
+          eb.className = "edit-box";
+          const iWord = document.createElement("input");
+          iWord.className = "ltr"; iWord.placeholder = "English word"; iWord.value = w.word || "";
+          const iIpa = document.createElement("input");
+          iIpa.className = "ltr"; iIpa.placeholder = "ˈvɪl·ən"; iIpa.value = w.ipa || "";
+          const iFaPron = document.createElement("input");
+          iFaPron.className = "rtl"; iFaPron.placeholder = "【وِ】لَن"; iFaPron.value = w.faPron || "";
+          const iPos = document.createElement("input");
+          iPos.className = "ltr"; iPos.placeholder = "verb / noun / adjective";
+          iPos.value = (w.senses && w.senses[0] && w.senses[0].pos) || "";
+          const iFa = document.createElement("textarea");
+          iFa.className = "rtl"; iFa.rows = 2; iFa.placeholder = "معنی فارسی رایج (با ویرگول جدا کن)";
+          iFa.value = (w.senses && w.senses[0] && w.senses[0].fa) || "";
+          const iEn = document.createElement("input");
+          iEn.className = "ltr"; iEn.placeholder = "English definition (optional)";
+          iEn.value = (w.senses && w.senses[0] && w.senses[0].en) || "";
+          const saveEdit = document.createElement("button");
+          saveEdit.type = "button";
+          saveEdit.textContent = "💾 ذخیره تغییرات";
+          saveEdit.onclick = () => {
+            const orig = state.lists[state.tab].find(x => x.id === w.id);
+            if (!orig) return;
+            if (iWord.value.trim()) orig.word = iWord.value.trim();
+            orig.ipa = iIpa.value.trim().replace(/^\/|\/$/g, "");
+            orig.faPron = iFaPron.value.trim();
+            orig.senses = orig.senses && orig.senses.length ? [...orig.senses] : [{}];
+            orig.senses[0] = {
+              ...orig.senses[0],
+              pos: iPos.value.trim() || "word",
+              fa: iFa.value.trim(),
+              en: iEn.value.trim()
+            };
+            state.editingIds.delete(w.id);
+            save();
+            render();
+          };
+          eb.append(
+            Object.assign(document.createElement("label"), { textContent: "کلمه انگلیسی:" }), iWord,
+            Object.assign(document.createElement("label"), { textContent: "فونتیک (IPA):" }), iIpa,
+            Object.assign(document.createElement("label"), { textContent: "تلفظ کتبی فارسی با اعراب و استرس:" }), iFaPron,
+            Object.assign(document.createElement("label"), { textContent: "نقش کلمه (Part of Speech):" }), iPos,
+            Object.assign(document.createElement("label"), { textContent: "معنی فارسی:" }), iFa,
+            Object.assign(document.createElement("label"), { textContent: "تعریف انگلیسی (اختیاری):" }), iEn,
+            saveEdit
+          );
+          card.append(eb);
+        }
+
+        const note = document.createElement("textarea");
+        note.className = "note-box";
+        note.placeholder = "📝 یادداشت شخصی روی این کارت...";
+        note.value = w.note || "";
+        note.oninput = e => {
+          const orig = state.lists[state.tab].find(x => x.id === w.id);
+          if (orig) { orig.note = e.target.value; save(); }
+        };
+
+        const row = document.createElement("div");
+        row.className = "row";
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.textContent = state.editingIds.has(w.id) ? "✖ بستن ویرایش" : "✏️ ویرایش";
+        editBtn.onclick = () => {
+          state.editingIds.has(w.id) ? state.editingIds.delete(w.id) : state.editingIds.add(w.id);
+          render();
+        };
+
+        const updBtn = document.createElement("button");
+        updBtn.type = "button";
+        updBtn.textContent = "🔄 آپدیت";
+        updBtn.onclick = () => refreshWord(w.id, state.tab);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.textContent = "🗑 حذف";
+        delBtn.onclick = () => {
+          const activeTab = state.tab;
+          if (activeTab === "pron" || activeTab === "adjadv") {
+            if (practice.listening === w.id) cancelListening();
+            
+            stopSound();
+            ((pronWord(w.id) || {}).recs || []).forEach(r => dropAudio(r.key));
+          }
+          state.lists[activeTab] = state.lists[activeTab].filter(x => x.id !== w.id);
+          save(activeTab);
+          render();
+        };
+        if (w.pair) row.append(updBtn, delBtn);
+        else row.append(editBtn, updBtn, delBtn);
+
+        // یادداشت در املا فقط بعد از بررسی، و در صفت/قید فقط پشت کارت
+        const hideNote = (state.tab === "spelling" && !state.spellChecked.has(w.id)) || (state.tab === "adjadv" && !state.flippedIds.has(w.id));
+        // جای یادداشت پنهان نگه داشته می‌شود تا اندازه کارت‌ها یکی بماند
+        if (hideNote) note.style.visibility = "hidden";
+        card.append(note, row);
+        fold(card, w.id);
+        grid.append(card);
+      });
+    }
+
+    async function refreshWord(id, tab = state.tab) {
+      const w = (state.lists[tab] || []).find(x => x.id === id);
+      if (!w) return;
+      setMsg(`در حال دریافت فونتیک، تلفظ فارسی و معنی «${w.word}»...`);
+      if (w.pair) {
+        try {
+          for (const part of w.pair) {
+            const info = await fetchWordInfo(part.word);
+            if (info.ipa) { part.ipa = info.ipa; part.faPron = info.faPron; }
+            const own = info.senses.filter(x => kindOf(x.pos) === w.kind);
+            if (own.length) part.senses = own;
+          }
+          w.senses = w.pair.flatMap(x => x.senses);
+          save(tab);
+          if (state.tab === tab) render();
+          setMsg(`«${w.word}» به‌روزرسانی شد.`);
+        } catch (_) { setMsg(`دریافت «${w.word}» انجام نشد.`); }
+        return;
+      }
+      try {
+        const info = await fetchWordInfo(w.word);
+        if (info.ipa) w.ipa = info.ipa;
+        if (info.faPron) w.faPron = info.faPron;
+        const own = tab === "adjadv" ? info.senses.filter(x => kindOf(x.pos) === w.kind) : info.senses;
+        if (own.length) w.senses = own;
+        save(tab);
+        if (state.tab === tab) render();
+        setMsg(`«${w.word}» با فونتیک، تلفظ فارسی و معنی به‌روزرسانی شد.`);
+      } catch (_) {
+        setMsg(`دریافت آنلاین «${w.word}» انجام نشد؛ اینترنت را چک کن یا با ✏️ ویرایش دستی وارد کن.`);
+      }
+    }
+
+    $("addForm").onsubmit = async e => {
+      e.preventDefault();
+      const activeTab = state.tab;
+      const rawWord = $("wordInput").value.trim();
+      const word = stripEmojis(rawWord).toLowerCase();
+      if (!word) return;
+      if (activeTab === "adjadv") {
+        const parts = [...new Set(word.split(/[\s,،/+]+/).filter(Boolean))];
+        if (parts.length > 2) { setMsg("حداکثر ۲ کلمه در یک کارت."); return; }
+        if (parts.length === 2) { await addPair(parts); return; }
+        const old = state.lists.adjadv.find(x => x.word === word);
+        if (old) { state.sub = old.kind; render(); setMsg("این کلمه قبلاً اضافه شده است."); return; }
+        setMsg(`در حال تشخیص «${word}»...`);
+        try {
+          const info = await fetchWordInfo(word);
+          const kind = info.senses.map(x => kindOf(x.pos)).find(Boolean);
+          if (!kind) { setMsg(`«${word}» به عنوان صفت یا قید شناخته نشد و اضافه نشد.`); return; }
+          if (state.lists.adjadv.some(x => x.word === word)) return;
+          state.lists.adjadv.push({ id: String(Date.now()) + Math.random().toString(16).slice(2, 6), kind, word,
+            ipa: info.ipa, faPron: info.faPron, senses: info.senses.filter(x => kindOf(x.pos) === kind), note: "", starred: false });
+          save("adjadv");
+          state.sub = kind;
+          $("wordInput").value = "";
+          render();
+          setMsg(`«${word}» به بخش ${kind === "adj" ? "صفت‌ها" : "قیدها"} اضافه شد.`);
+        } catch (_) {
+          setMsg("دریافت انجام نشد؛ دوباره «اضافه کن» را بزن.");
+        }
+        return;
+      }
+      if (state.lists[activeTab].some(x => stripEmojis(x.word).toLowerCase() === word)) {
+        setMsg("این کلمه قبلاً در همین بخش اضافه شده است.");
+        return;
+      }
+      const item = {
+        id: String(Date.now()) + Math.random().toString(16).slice(2, 6),
+        word,
+        ipa: "",
+        faPron: "",
+        senses: [],
+        note: "",
+        starred: false
+      };
+      state.lists[activeTab].push(item);
+      $("wordInput").value = "";
+      save(activeTab);
+      render();
+      await refreshWord(item.id, activeTab);
+    };
+
+    $("updateAllBtn").onclick = async () => {
+      const activeTab = state.tab;
+      const snapshot = state.lists[activeTab].filter(w => activeTab !== "adjadv" || w.kind === state.sub);
+      for (const w of snapshot) {
+        await refreshWord(w.id, activeTab);
+      }
+    };
+
+    const placeholders = {
+      pron: "کلمه جدید برای بخش تلفظ (فقط همین بخش می‌ماند)",
+      meaning: "کلمه جدید برای بخش معنی فارسی (فقط همین بخش می‌ماند)",
+      spelling: "کلمه جدید برای تمرین املا (فقط همین بخش می‌ماند)",
+      adjadv: "صفت/قید جدید؛ برای ×2 دو کلمه با فاصله"
+    };
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        cancelListening();
+        
+        state.tab = btn.dataset.tab;
+        $("wordInput").placeholder = placeholders[state.tab] || "کلمه انگلیسی جدید";
+        render();
+      };
+    });
+    $("wordInput").placeholder = placeholders[state.tab];
+    document.querySelectorAll("#subtabs button").forEach(b => {
+      b.onclick = () => { cancelListening();  state.sub = b.dataset.sub; render(); };
+    });
+    const focusGo = (on, idx) => {
+      cancelListening();
+      stopSound();
+      state.focus = on;
+      state.focusIdx = idx;
+      state.flippedIds.clear();
+      render();
+      window.scrollTo(0, 0);
+    };
+    $("focusBtn").onclick = () => focusGo(true, 0);
+    $("focusExit").onclick = () => focusGo(false, 0);
+    $("focusPrev").onclick = () => focusGo(true, state.focusIdx - 1);
+    $("focusNext").onclick = () => focusGo(true, state.focusIdx + 1);
+    // فهرست همه کلمه‌ها، هر بخش جدا و زیر هم
+    $("listBtn").onclick = () => {
+      const box = $("listBox");
+      if (!box.hidden) { box.hidden = true; return; }
+      const sections = [
+        ["🔊 تلفظ", state.lists.pron],
+        ["🔄 معنی فارسی", state.lists.meaning],
+        ["✍️ املا", state.lists.spelling],
+        ["🌸 صفت‌ها", state.lists.adjadv.filter(x => x.kind === "adj")],
+        ["🔮 قیدها", state.lists.adjadv.filter(x => x.kind === "adv")]
+      ];
+      box.value = sections.map(([title, list]) => `${title} (${list.length})\n` + list.map((x, i) => `${i + 1}. ${x.word}`).join("\n")).join("\n\n");
+      box.hidden = false;
+      const manual = () => { box.select(); setMsg("فهرست انتخاب شد؛ خودت کپی کن."); };
+      try { navigator.clipboard.writeText(box.value).then(() => setMsg("فهرست کپی شد."), manual); }
+      catch (_) { manual(); }
+    };
+    $("flipAllBtn").onclick = () => {
+      const on = !backTabs.has(state.tab);
+      on ? backTabs.add(state.tab) : backTabs.delete(state.tab);
+      if (state.tab === "meaning" || state.tab === "adjadv") { cancelListening(); currentWords().forEach(w => on ? state.flippedIds.add(w.id) : state.flippedIds.delete(w.id)); }
+      render();
+    };
+    $("examBtn").onclick = () => { examView = !examView; cancelListening(); if (state.focus) state.focus = false; render(); };
+    $("searchInput").oninput = e => { state.search = e.target.value; render(); };
+    $("starFilterBtn").onclick = () => {
+      state.onlyStarred = !state.onlyStarred;
+      $("starFilterBtn").textContent = state.onlyStarred ? "★ منتخب‌ها (فعال)" : "★ فقط منتخب‌ها";
+      render();
+    };
+    $("reviewBtn").onclick = () => {
+      state.review = !state.review;
+      state.openIds.clear();
+      $("reviewBtn").textContent = state.review ? "👁 نمایش همه" : "🙈 حالت مرور";
+      render();
+    };
+
+    // کشوی ابزارها: همیشه بسته باز می‌شود
+    const toggle = (btn, el) => { el.hidden = !el.hidden; btn.setAttribute("aria-expanded", String(!el.hidden)); };
+    $("drawerBtn").onclick = () => {
+      toggle($("drawerBtn"), $("drawer"));
+      $("drawerBtn").textContent = $("drawer").hidden ? "☰ ابزارها ▾" : "☰ ابزارها ▴";
+      if ($("drawer").hidden) $("listBox").hidden = true;
+    };
+    const openPanel = (btn, panel, select) => {
+      toggle(btn, panel);
+      [[$("bulkBtn"), $("bulkPanel")], [$("exportBtn"), $("exportPanel")]].forEach(([b, p]) => {
+        if (p !== panel) { p.hidden = true; b.setAttribute("aria-expanded", "false"); }
+      });
+      if (!panel.hidden) select.value = [...select.options].some(o => o.value === state.tab) ? state.tab : "pron";
+    };
+    $("bulkBtn").onclick = () => openPanel($("bulkBtn"), $("bulkPanel"), $("bulkTarget"));
+    $("exportBtn").onclick = () => openPanel($("exportBtn"), $("exportPanel"), $("exportTarget"));
+
+    // افزودن گروهی: هر کلمه یک کارت جدا
+    const newId = () => String(Date.now()) + Math.random().toString(16).slice(2, 8);
+    function parseBulk(text) {
+      const words = [], skipped = [];
+      text.split(/[\n\r,،;؛\/|\t]+/).forEach(line => {
+        const x = stripEmojis(line).replace(/^\s*(?:\d+\s*[.)\-:]|[-•*])\s*/, "").replace(/’/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+        if (!x) return;
+        if (!/^[a-z][a-z' .\-]*$/.test(x)) skipped.push(x);
+        else if (!words.includes(x)) words.push(x);
+      });
+      return { words, skipped };
+    }
+
+    $("bulkRun").onclick = async () => {
+      const tab = $("bulkTarget").value;
+      const { words, skipped } = parseBulk($("bulkInput").value);
+      if (!words.length) { setMsg("کلمه انگلیسی‌ای پیدا نشد؛ هر خط یک کلمه بنویس."); return; }
+      const btn = $("bulkRun");
+      btn.disabled = true;
+      const same = w => state.lists[tab].find(x => stripEmojis(x.word).toLowerCase() === w);
+      let added = 0, dup = 0;
+      const queue = [], failed = [], rejected = [];
+      words.forEach(word => {
+        const old = same(word);
+        if (old) {
+          // کلمه‌ای که قبلاً ناقص مانده دوباره دریافت می‌شود
+          if (!(old.senses || []).length) queue.push(word); else dup++;
+          return;
+        }
+        if (tab !== "adjadv") {
+          state.lists[tab].push({ id: newId(), word, ipa: "", faPron: "", senses: [], note: "", starred: false });
+          added++;
+        }
+        queue.push(word);
+      });
+      save(tab);
+      $("bulkInput").value = "";
+      render();
+      let stop = false;
+      for (let i = 0; i < queue.length; i++) {
+        const word = queue[i];
+        if (stop) { failed.push(word); continue; }
+        setMsg(`در حال دریافت ${i + 1} از ${queue.length}: «${word}»...`);
+        try {
+          const info = await fetchWordInfo(word);
+          if (tab === "adjadv") {
+            const kind = info.senses.map(x => kindOf(x.pos)).find(Boolean);
+            if (!kind) { rejected.push(word); continue; }
+            if (same(word)) continue;
+            state.lists.adjadv.push({ id: newId(), kind, word, ipa: info.ipa, faPron: info.faPron,
+              senses: info.senses.filter(x => kindOf(x.pos) === kind), note: "", starred: false });
+            added++;
+          } else {
+            const item = same(word);
+            if (!item) continue;
+            if (!info.senses.length) { rejected.push(word); continue; }
+            item.ipa = info.ipa; item.faPron = info.faPron; item.senses = info.senses;
+          }
+          save(tab);
+          if (state.tab === tab) render();
+        } catch (e) {
+          failed.push(word);
+          if (e && ["rate_limited", "not_granted"].includes(e.code)) stop = true;
+        }
+      }
+      btn.disabled = false;
+      render();
+      $("bulkInput").value = failed.join("\n");
+      const parts = [`${added} کارت جدید اضافه شد.`];
+      if (dup) parts.push(`${dup} کلمه تکراری بود.`);
+      if (rejected.length) parts.push(`${tab === "adjadv" ? "صفت یا قید نبود و اضافه نشد" : "شناخته نشد (املا را چک کن؛ اگر کارت خالی ساخته شده، حذفش کن)"}: ${rejected.join(", ")}`);
+      if (skipped.length) parts.push(`انگلیسی نبود: ${skipped.join(", ")}`);
+      if (failed.length) parts.push(`${failed.length} کلمه دریافت نشد و در کادر ماند؛ کمی بعد دوباره «اضافه کن» را بزن.`);
+      setMsg(parts.join(" "));
+    };
+
+    // خروجی گرفتن: یک فایل HTML با همه کلمه‌های بخش
+    const downloadsReady = window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null);
+    const esc = v => String(v || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    function buildExport(tab) {
+      const list = state.lists[tab] || [];
+      const groups = tab === "adjadv"
+        ? [["صفت‌ها", list.filter(x => x.kind === "adj")], ["قیدها", list.filter(x => x.kind === "adv")]]
+        : [["", list]];
+      const faPron = w => {
+        const syls = faSyllables(w.ipa);
+        if (!syls.length) return esc(w.faPron) || "—";
+        return syls.map(x => x.stress ? `<b>${esc(x.text)}</b>` : esc(x.text)).join(" · ");
+      };
+      const meaning = w => (w.senses || []).filter(x => x.fa).map(x => `<div>${x.pos ? `<small dir="ltr">${esc(x.pos)}</small> ` : ""}${esc(x.fa)}</div>`).join("") || "—";
+      let total = 0;
+      const tables = groups.map(([title, items]) => {
+        const words = items.flatMap(x => x.pair || [x]);
+        total += words.length;
+        if (!words.length) return "";
+        const rows = words.map((w, i) => {
+          const ipa = normalizeIpa(w.ipa).replace(/ɹ/g, "r");
+          return `<tr><td>${i + 1}</td><td class="en" dir="ltr">${esc(w.word)}</td><td class="fa">${faPron(w)}</td><td dir="ltr">${ipa ? "/" + esc(ipa) + "/" : "—"}</td><td>${meaning(w)}</td></tr>`;
+        }).join("");
+        return `${title ? `<h2>${title}</h2>` : ""}<table><thead><tr><th>#</th><th>کلمه</th><th>تلفظ فارسی</th><th>فونتیک</th><th>معنی فارسی</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }).join("");
+      const name = { pron: "تلفظ", meaning: "معنی فارسی", spelling: "املا", adjadv: "صفت و قید" }[tab];
+      const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کلمه‌های بخش ${name}</title><style>
+body{font-family:Vazirmatn,Tahoma,sans-serif;margin:16px;color:#222;background:#FFFDF0;line-height:1.9}
+h1{font-size:20px}h2{font-size:17px;margin-top:24px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #5FE3AE;padding:6px 10px;text-align:right;vertical-align:top}
+th{background:#5FE3AE}
+td.en{font-weight:700;font-size:17px;text-align:left}
+td.fa{font-size:19px}td.fa b{text-decoration:underline}
+td[dir=ltr]{text-align:left}
+small{color:#777}
+@media(max-width:600px){thead{display:none}table,tbody,tr,td{display:block}tr{border:1px solid #5FE3AE;border-radius:10px;margin-bottom:12px;padding:8px}td{border:0;padding:2px 4px}}
+</style></head><body><h1>کلمه‌های بخش ${name} (${total})</h1><p>هجای زیرخط‌دار تکیه دارد. تلفظ فارسی را از راست بخوان.</p>${tables}</body></html>`;
+      return { html, total, name };
+    }
+
+    $("exportRun").onclick = async () => {
+      const tab = $("exportTarget").value;
+      const { html, total, name } = buildExport(tab);
+      if (!total) { setMsg("این بخش هنوز کلمه‌ای ندارد."); return; }
+      const downloads = await downloadsReady;
+      
+      const missing = state.lists[tab].flatMap(x => x.pair || [x]).filter(w => !w.ipa || !(w.senses || []).length).length;
+      try {
+        const filename = `کلمه‌های ${name}.html`;
+        if (downloads) await downloads.save({ filename, data: html });
+        else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = filename; document.body.append(a); a.click(); a.remove(); }
+        setMsg(`فایل ${total} کلمه ساخته شد.` + (missing ? ` ${missing} کلمه اطلاعات ناقص دارد؛ «آپدیت همه» را بزن و دوباره خروجی بگیر.` : ""));
+      } catch (e) {
+        setMsg(e && e.code === "declined" ? "دانلود لغو شد." : "دانلود انجام نشد؛ دوباره امتحان کن.");
+      }
+    };
+
+    const THEMES = { main: FAM, candy: [[["#FFFCE8", "#FFE89A"], ["#FFFCE8", "#FFE89A"], ["#FFFCE8", "#FFE89A"], ["#FFFCE8", "#FFE89A"]], [["#FFFBEA", "#FFE7A0"], ["#FFFBEA", "#FFE7A0"], ["#FFFBEA", "#FFE7A0"], ["#FFFBEA", "#FFE7A0"]], [["#FFFDE9", "#FFF0A0"], ["#FFFDE9", "#FFF0A0"], ["#FFFDE9", "#FFF0A0"], ["#FFFDE9", "#FFF0A0"]], [["#FFFAEC", "#FFE39C"], ["#FFFAEC", "#FFE39C"], ["#FFFAEC", "#FFE39C"], ["#FFFAEC", "#FFE39C"]], [["#FFFDEB", "#FFEE9E"], ["#FFFDEB", "#FFEE9E"], ["#FFFDEB", "#FFEE9E"], ["#FFFDEB", "#FFEE9E"]], [["#FFF2E9", "#FFD0B0"], ["#FFF2E9", "#FFD0B0"], ["#FFF2E9", "#FFD0B0"], ["#FFF2E9", "#FFD0B0"]], [["#FFF3E9", "#FFD5A9"], ["#FFF3E9", "#FFD5A9"], ["#FFF3E9", "#FFD5A9"], ["#FFF3E9", "#FFD5A9"]], [["#FFF0E8", "#FFC5A8"], ["#FFF0E8", "#FFC5A8"], ["#FFF0E8", "#FFC5A8"], ["#FFF0E8", "#FFC5A8"]], [["#FFF5EA", "#FFD09A"], ["#FFF5EA", "#FFD09A"], ["#FFF5EA", "#FFD09A"], ["#FFF5EA", "#FFD09A"]], [["#FFF0ED", "#FFC4B8"], ["#FFF0ED", "#FFC4B8"], ["#FFF0ED", "#FFC4B8"], ["#FFF0ED", "#FFC4B8"]], [["#FFF0F6", "#FFC2DD"], ["#FFF0F6", "#FFC2DD"], ["#FFF0F6", "#FFC2DD"], ["#FFF0F6", "#FFC2DD"]], [["#FFF1F2", "#F6C0CB"], ["#FFF1F2", "#F6C0CB"], ["#FFF1F2", "#F6C0CB"], ["#FFF1F2", "#F6C0CB"]], [["#FFF0FA", "#F4BCEB"], ["#FFF0FA", "#F4BCEB"], ["#FFF0FA", "#F4BCEB"], ["#FFF0FA", "#F4BCEB"]], [["#FFF1F3", "#FFB8C7"], ["#FFF1F3", "#FFB8C7"], ["#FFF1F3", "#FFB8C7"], ["#FFF1F3", "#FFB8C7"]], [["#FFF5F8", "#F4C9DA"], ["#FFF5F8", "#F4C9DA"], ["#FFF5F8", "#F4C9DA"], ["#FFF5F8", "#F4C9DA"]], [["#F1FBEF", "#C8EFD6"], ["#F1FBEF", "#C8EFD6"], ["#F1FBEF", "#C8EFD6"], ["#F1FBEF", "#C8EFD6"]], [["#F7FBEA", "#D6EBAA"], ["#F7FBEA", "#D6EBAA"], ["#F7FBEA", "#D6EBAA"], ["#F7FBEA", "#D6EBAA"]], [["#F3FBEF", "#C5E9B5"], ["#F3FBEF", "#C5E9B5"], ["#F3FBEF", "#C5E9B5"], ["#F3FBEF", "#C5E9B5"]], [["#EFFAF7", "#BCE9DC"], ["#EFFAF7", "#BCE9DC"], ["#EFFAF7", "#BCE9DC"], ["#EFFAF7", "#BCE9DC"]], [["#F2FAED", "#CDE7B8"], ["#F2FAED", "#CDE7B8"], ["#F2FAED", "#CDE7B8"], ["#F2FAED", "#CDE7B8"]], [["#EFF9FF", "#BFE7FA"], ["#EFF9FF", "#BFE7FA"], ["#EFF9FF", "#BFE7FA"], ["#EFF9FF", "#BFE7FA"]], [["#F2FBFF", "#B9E4F2"], ["#F2FBFF", "#B9E4F2"], ["#F2FBFF", "#B9E4F2"], ["#F2FBFF", "#B9E4F2"]], [["#F3F5FF", "#C9D0F5"], ["#F3F5FF", "#C9D0F5"], ["#F3F5FF", "#C9D0F5"], ["#F3F5FF", "#C9D0F5"]], [["#F7F1FF", "#DCCBFA"], ["#F7F1FF", "#DCCBFA"], ["#F7F1FF", "#DCCBFA"], ["#F7F1FF", "#DCCBFA"]], [["#F8F3FF", "#D8C6F0"], ["#F8F3FF", "#D8C6F0"], ["#F8F3FF", "#D8C6F0"], ["#F8F3FF", "#D8C6F0"]], [["#FFF3FF", "#E8C9EC"], ["#FFF3FF", "#E8C9EC"], ["#FFF3FF", "#E8C9EC"], ["#FFF3FF", "#E8C9EC"]]], neon: [[["#FFFDE0", "#FFF000"], ["#FFFDE0", "#FFF000"], ["#FFFDE0", "#FFF000"], ["#FFFDE0", "#FFF000"]], [["#FFF9D9", "#FFE500"], ["#FFF9D9", "#FFE500"], ["#FFF9D9", "#FFE500"], ["#FFF9D9", "#FFE500"]], [["#FFFFD9", "#E6FF00"], ["#FFFFD9", "#E6FF00"], ["#FFFFD9", "#E6FF00"], ["#FFFFD9", "#E6FF00"]], [["#FFF6DF", "#FFD000"], ["#FFF6DF", "#FFD000"], ["#FFF6DF", "#FFD000"], ["#FFF6DF", "#FFD000"]], [["#FFFBDA", "#FFD900"], ["#FFFBDA", "#FFD900"], ["#FFFBDA", "#FFD900"], ["#FFFBDA", "#FFD900"]], [["#FFF0DF", "#FF8A00"], ["#FFF0DF", "#FF8A00"], ["#FFF0DF", "#FF8A00"], ["#FFF0DF", "#FF8A00"]], [["#FFF3DC", "#FFAA00"], ["#FFF3DC", "#FFAA00"], ["#FFF3DC", "#FFAA00"], ["#FFF3DC", "#FFAA00"]], [["#FFF0E8", "#FF5C24"], ["#FFF0E8", "#FF5C24"], ["#FFF0E8", "#FF5C24"], ["#FFF0E8", "#FF5C24"]], [["#FFF0E9", "#FF633D"], ["#FFF0E9", "#FF633D"], ["#FFF0E9", "#FF633D"], ["#FFF0E9", "#FF633D"]], [["#FFF1EC", "#FF4D3D"], ["#FFF1EC", "#FF4D3D"], ["#FFF1EC", "#FF4D3D"], ["#FFF1EC", "#FF4D3D"]], [["#FFF0F7", "#FF1493"], ["#FFF0F7", "#FF1493"], ["#FFF0F7", "#FF1493"], ["#FFF0F7", "#FF1493"]], [["#FFF0F2", "#FF477E"], ["#FFF0F2", "#FF477E"], ["#FFF0F2", "#FF477E"], ["#FFF0F2", "#FF477E"]], [["#FFF0FF", "#F000FF"], ["#FFF0FF", "#F000FF"], ["#FFF0FF", "#F000FF"], ["#FFF0FF", "#F000FF"]], [["#FFF0F0", "#FF1744"], ["#FFF0F0", "#FF1744"], ["#FFF0F0", "#FF1744"], ["#FFF0F0", "#FF1744"]], [["#FFF3F9", "#FF5CC8"], ["#FFF3F9", "#FF5CC8"], ["#FFF3F9", "#FF5CC8"], ["#FFF3F9", "#FF5CC8"]], [["#EDFFF3", "#00E676"], ["#EDFFF3", "#00E676"], ["#EDFFF3", "#00E676"], ["#EDFFF3", "#00E676"]], [["#F5FFDF", "#A8E600"], ["#F5FFDF", "#A8E600"], ["#F5FFDF", "#A8E600"], ["#F5FFDF", "#A8E600"]], [["#F0FFE8", "#39D600"], ["#F0FFE8", "#39D600"], ["#F0FFE8", "#39D600"], ["#F0FFE8", "#39D600"]], [["#E9FFF9", "#00DDB5"], ["#E9FFF9", "#00DDB5"], ["#E9FFF9", "#00DDB5"], ["#E9FFF9", "#00DDB5"]], [["#F0FFF0", "#00F050"], ["#F0FFF0", "#00F050"], ["#F0FFF0", "#00F050"], ["#F0FFF0", "#00F050"]], [["#EDF9FF", "#00BFFF"], ["#EDF9FF", "#00BFFF"], ["#EDF9FF", "#00BFFF"], ["#EDF9FF", "#00BFFF"]], [["#EFFFFF", "#00D9E8"], ["#EFFFFF", "#00D9E8"], ["#EFFFFF", "#00D9E8"], ["#EFFFFF", "#00D9E8"]], [["#F0F1FF", "#5865FF"], ["#F0F1FF", "#5865FF"], ["#F0F1FF", "#5865FF"], ["#F0F1FF", "#5865FF"]], [["#F8F0FF", "#A020F0"], ["#F8F0FF", "#A020F0"], ["#F8F0FF", "#A020F0"], ["#F8F0FF", "#A020F0"]], [["#F5F0FF", "#8B5CFF"], ["#F5F0FF", "#8B5CFF"], ["#F5F0FF", "#8B5CFF"], ["#F5F0FF", "#8B5CFF"]], [["#FFF0FF", "#E000D8"], ["#FFF0FF", "#E000D8"], ["#FFF0FF", "#E000D8"], ["#FFF0FF", "#E000D8"]]] };
+    const blend = (h, a) => "#" + [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16); return Math.round(c + (255 - c) * a).toString(16).padStart(2, "0"); }).join("");
+    const HUES = THEMES.neon.map(f => f[0][1]);
+    THEMES.candy = HUES.map(c => Array(4).fill([blend(c, .62), blend(c, .28)]));
+    THEMES.neon = HUES.map(c => Array(4).fill([blend(c, .88), blend(c, .2)]));
+    const themeStyle = document.head.appendChild(document.createElement("style"));
+    function applyTheme(name) {
+      if (!THEMES[name]) name = "main";
+      FAM = THEMES[name];
+      let css = "";
+      const paint = (sel, f) => { css += `${sel.split(",").map(x => "body " + x).join(",")}{background:${FAM[f][0][0]} !important;border-color:${FAM[f][0][1]} !important}`; };
+      if (name !== "main") {
+        paint(".wrap .card button:not(.star):not(.dots),.wrap .exam-row,.wrap .focus-nav.focus-nav button", 10);
+        paint(".wrap .card button.say,.wrap .card button.play,.wrap button.tab[data-tab='pron']", 20);
+        paint(".wrap .card button.shadow,.wrap .card button.wide", 15);
+        paint(".wrap .card button.cover:not(.meanings),.wrap button.tab[data-tab='adjadv'],.wrap #subtabs button[data-sub='adv']", 23);
+        paint(".wrap .card .chips button,.wrap button.tab[data-tab='spelling']", 0);
+        paint(".wrap .card .row button,.wrap button.tab[data-tab='meaning']", 5);
+        paint(".wrap #subtabs button[data-sub='adj']", 14);
+        css += "body .wrap .card button.dots,body .wrap .card button.star{background:none !important}";
+      }
+      if (name === "candy") css += "body .card{border-width:4px;border-radius:24px}";
+      if (name === "neon") css += "body .card{border-width:3px;box-shadow:0 0 8px color-mix(in srgb,var(--m) 45%,transparent)}";
+      themeStyle.textContent = css;
+      [...$("stripe").children].forEach((el, i) => { el.style.background = FAM[i][0][1]; });
+      document.querySelectorAll("[data-theme-name]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeName === name)));
+      try { localStorage.setItem(STORAGE_PREFIX + "theme", name); } catch (_) {}
+      render();
+    }
+    document.querySelectorAll("[data-theme-name]").forEach(b => { b.onclick = () => applyTheme(b.dataset.themeName); });
+    let savedTheme = "main";
+    try { savedTheme = localStorage.getItem(STORAGE_PREFIX + "theme") || "main"; } catch (_) {}
+    applyTheme(savedTheme);
+
+    [...state.lists.pron, ...state.lists.adjadv.flatMap(x => [x, ...(x.pair || [])])].forEach(w => (w.tries || []).forEach(t => { if (sameWord(t.heard, w.word)) t.ok = true; }));
+    save("pron");
+    render();
+    audioDb("readonly", st => {
+      st.openCursor().onsuccess = e => {
+        const c = e.target.result;
+        if (c) { practice.audio[c.key] = URL.createObjectURL(c.value); c.continue(); }
+      };
+    }).then(render);
+  </script>
+
+</body></html>
